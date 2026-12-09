@@ -154,7 +154,8 @@ To calibrate the full DUNE Far Detector inventory without referencing every set 
     Figure~\ref{fig:tree} illustrates the four-round tree designed for the FD-HD high-precision RTDs, comprising 50 Round~1 sets (48 tree-connected sets plus Sets~1 and~2, whose 24 sensors were delivered early and are linked through the central references as explained in Section~\ref{sec:ref_hierarchy}), 8 Round~2 sets (Sets~49--56), 2 Round~3 sets (Sets~57 and~62), and 1 Round~4 closure set (Set~63). Sets~46, 47, and~48 were formed with 36 ``rescued'' sensors that had shown high dispersion in earlier sets due to temporary contact or bath issues and passed quality cuts when re-measured. In the main left branch (already completed up to Round~3 Set~57), 2 raised sensors per Round~1 set advance from 6 parent sets to form each 12-sensor Round~2 set (Sets~49--54), and 2 raised sensors per Round~2 set advance into Round~3 Set~57. In the smaller right branch, Round~2 Set~55 is also completed, while Sets~56, 62, and~63 remain scheduled to close the global tree.
 
     \item \textbf{Two-Round Trees for Standard Frame Sensors and FD-VD:}
-    For smaller sensor batches, a simpler two-round tree is sufficient. In particular, the 150 standard APA frame sensors are calibrated in a two-round tree (Figure~\ref{fig:ststree}, with 15 Round~1 sets already measured). An analogous two-round tree (6 Round~1 sets feeding 1 Round~2 set) is planned for the 66 high-precision sensors of FD-VD using the same setup and analysis pipeline.
+    For smaller sensor batches, a simpler two-round tree is sufficient. In particular, the 150 standard APA frame sensors are calibrated in a two-round tree (Figure~\ref{fig:ststree}, with 15 Round~1 sets already measured).
+    % TODO (Victoria): statustree/frameststree figures may be outdated (LogFile.csv has FRAME_SET1--15 measured). An analogous two-round tree (6 Round~1 sets feeding 1 Round~2 set) is planned for the 66 high-precision sensors of FD-VD using the same setup and analysis pipeline.
 \end{enumerate}
 
 \begin{figure}[H]
@@ -249,3 +250,4 @@ For comparison, Figures~\ref{fig:histdisc} and~\ref{fig:histdiscard} show the sa
 \end{figure}
 
 When combined across rounds through the multi-path inverse-variance weighting, the cumulative calibration uncertainties remain below $1~\text{mK}$ (typically $0.2\text{--}0.5~\text{mK}$ for Round~1 sensors linked up to Round~3 Set~57), well within the $2\text{--}5~\text{mK}$ DUNE Far Detector requirement.
+% TODO (Victoria): check the 0.2--0.5 mK range against the CalibrationNetwork output (TREE.ipynb) before submission.

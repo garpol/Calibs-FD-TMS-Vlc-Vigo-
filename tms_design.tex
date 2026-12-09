@@ -1,0 +1,36 @@
+\subsection{Sensor Distribution}
+\label{sec:sensor_distribution}
+
+\begin{itemize}
+    \item \textbf{Anode Plane Assemblies (APAs):} 468 high-precision RTDs across 156 APAs + 150 standard frame sensors.
+    \item \textbf{Vertical Temperature Gradient Monitors (T-Grad):} High-density vertical arrays mapping the vertical temperature profile.
+    \item \textbf{Cryogenic Pipes and Inlets:} Sensors monitoring LAr injection inlets and return pipes (including PT-111 sensors).
+    \item \textbf{Other Subsystems:} Gas Arrays (GA), Purity Monitors (PM), and LAr Recirculation Pumps (PP).
+\end{itemize}
+
+
+\subsection{RTD Readout}
+\label{sec:RTD_readout}
+
+A stable four-wire readout system was implemented to measure temperatures accurately. It delivers the same excitation current to all sensors sequentially, reducing systematic differences between channels. The system includes:
+
+\begin{itemize}
+    \item \textbf{Current source:} REF102CU, adjustable $\pm 10~\text{nA}$, monitored with a Keithley 2001 multimeter, providing $1~\text{mA}$ to each sensor.
+    \item \textbf{Multiplexer:} ADG1407BRUZ, connecting up to 24 sensors using three multiplexers on one board. This allows all sensors to be read through the same ADC channels.
+    \item \textbf{DAQ system:} National Instruments CompactRIO-FPGA with NI-9238 input module, converting signals to temperature using the Callendar--Van Dusen equation and controlling the multiplexers.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{figures/readout.png}
+    \caption{Current source and multiplexing card with 24 channels.}
+    \label{fig:read}
+\end{figure}
+
+\subsection{Electronic Channel Calibration}
+\label{sec:elec_calib}
+
+\begin{itemize}
+    \item \textbf{Precision resistor campaign (\texttt{RESIST\_SET1--5}):} Two-round calibration tree in air using 60 precision resistors ($20~\Omega$, equivalent to Pt100 resistance at $\sim 77~\text{K}$).
+    \item \textbf{Channel offset correction:} Determination and subtraction of residual channel-to-channel electronic offsets across the readout boards.
+\end{itemize}

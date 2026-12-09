@@ -1,0 +1,173 @@
+%% This is file `elsarticle-template-1-num.tex',
+%%
+%% Copyright 2009 Elsevier Ltd
+%%
+%% This file is part of the 'Elsarticle Bundle'.
+%% ---------------------------------------------
+%%
+%% It may be distributed under the conditions of the LaTeX Project Public
+%% License, either version 1.2 of this license or (at your option) any
+%% later version.  The latest version of this license is in
+%%    http://www.latex-project.org/lppl.txt
+%% and version 1.2 or later is part of all distributions of LaTeX
+%% version 1999/12/01 or later.
+%%
+%% Template article for Elsevier's document class `elsarticle'
+%% with numbered style bibliographic references
+%%
+%% $Id: elsarticle-template-1-num.tex 149 2009-10-08 05:01:15Z rishi $
+%% $URL: http://lenova.river-valley.com/svn/elsbst/trunk/elsarticle-template-1-num.tex $
+%%
+\documentclass[preprint,11pt]{elsarticle}
+
+%% Use the option review to obtain double line spacing
+%% \documentclass[preprint,review,12pt]{elsarticle}
+
+%% Use the options 1p,twocolumn; 3p; 3p,twocolumn; 5p; or 5p,twocolumn
+%% for a journal layout:
+%% \documentclass[final,1p,times]{elsarticle}
+%% \documentclass[final,1p,times,twocolumn]{elsarticle}
+%% \documentclass[final,3p,times]{elsarticle}
+%% \documentclass[final,3p,times,twocolumn]{elsarticle}
+%% \documentclass[final,5p,times]{elsarticle}
+%% \documentclass[final,5p,times,twocolumn]{elsarticle}
+
+%% The graphicx package provides the includegraphics command.
+\usepackage{graphicx}
+%% The amssymb package provides various useful mathematical symbols
+\usepackage{amssymb}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{url}
+%% The amsthm package provides extended theorem environments
+%% \usepackage{amsthm}
+
+%% The lineno packages adds line numbers. Start line numbering with
+%% \begin{linenumbers}, end it with \end{linenumbers}. Or switch it on
+%% for the whole article with \linenumbers after \end{frontmatter}.
+\usepackage{lineno}
+\usepackage{newtxtext,newtxmath,amsmath,fixme}
+
+%%%%%%
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+
+\tikzstyle{startstop} = [rectangle, rounded corners, minimum width=2.5cm, minimum height=1cm,text centered, draw=black, fill=gray!20]
+\tikzstyle{process} = [rectangle, minimum width=2.5cm, minimum height=1cm, text centered, draw=black, fill=blue!10]
+\tikzstyle{decision} = [diamond, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=yellow!20]
+\tikzstyle{arrow} = [thick,->,>=stealth]
+%%%%%%%%%%%%%%%%%%%%
+
+%% natbib.sty is loaded by default. However, natbib options can be
+%% provided with \biboptions{...} command. Following options are
+%% valid:
+
+%%   round  -  round parentheses are used (default)
+%%   square -  square brackets are used   [option]
+%%   curly  -  curly braces are used      {option}
+%%   angle  -  angle brackets are used    <option>
+%%   semicolon  -  multiple citations separated by semi-colon
+%%   colon  - same as semicolon, an earlier confusion
+%%   comma  -  separated by comma
+%%   numbers-  selects numerical citations
+%%   super  -  numerical citations as superscripts
+%%   sort   -  sorts multiple citations according to order in ref. list
+%%   sort&compress   -  like sort, but also compresses numerical citations
+%%   compress - compresses without sorting
+%%
+%% \biboptions{comma,round}
+
+% \biboptions{}
+
+\journal{Nuclear Instruments and Methods A}
+
+\begin{document}
+
+\begin{frontmatter}
+
+%% Title, authors and addresses
+
+%\title{Millikelvin precise temperature monitoring system for the ProtoDUNE-SP LArTPC detector at CERN}
+
+\title{Design, calibration and fabrication of the DUNE Far Detector Temperature Monitoring System}
+
+%\author[ific]{J. \'Alvarez, H. Amar, C. Ben\'itez, J. Cap\'o, A. Cervera, J. Mart\'in-Albo, L. Molina, M. Sorel, J. Soto,  M. Tuzi, J. Ure\~na, N. Yahlali  }
+
+% More authors to be added
+\author{ 
+J. Álvarez, S. Benítez, J. Capó, A. Cervera, V. García, J. Soto, S. Teruel, N. Yahlali ... (añadir Vigo)}
+
+\affiliation{
+    organization={Instituto de Física Corpuscular (IFIC), CSIC--Universitat de València},
+    city={Valencia},
+    country={Spain}
+}
+
+% \address[ific]{Instituto de F\'isica Corpuscular, CSIC \& University of Valencia, Spain}
+
+\date{\today}
+
+\begin{abstract}
+Precise temperature monitoring at the millikelvin level is essential for the operation and characterization of large-scale Liquid Argon Time Projection Chambers (LArTPCs), such as the Far Detector modules of the Deep Underground Neutrino Experiment (DUNE). Accurate mapping of temperature gradients within the liquid argon bulk is required both to monitor the stability of the electron drift velocity and to validate Computational Fluid Dynamics (CFD) models of the cryogen recirculation and purification system. In this article, we present the design, calibration methodology, and fabrication of the Temperature Monitoring System (TMS) for the DUNE Far Detector modules, encompassing 600 high-precision Resistance Temperature Detectors (RTDs) and 150 standard frame sensors. We describe the low-noise multiplexed readout electronics, the thermal design and computational simulations of the cryogenic calibration setup, and the hierarchical multi-round calibration tree method implemented in liquid nitrogen. Results from the calibration campaign demonstrate run-to-run repeatability standard deviations below $1~\text{mK}$ across calibration rounds and a sensor validation rate exceeding $95\%$, fulfilling the stringent DUNE thermometry requirements.
+\end{abstract}
+
+\begin{keyword}
+Cryogenic thermometry \sep Liquid Argon Time Projection Chamber (LArTPC) \sep DUNE \sep Resistance Temperature Detectors (RTD) \sep Sensor calibration \sep Thermal simulations
+\end{keyword}
+
+\end{frontmatter}
+
+\tableofcontents
+
+\linenumbers
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introduction}
+\label{sec:intro}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\input{introduction.tex}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{The DUNE Far Detector Modules}
+\label{sec:fd-hd}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\input{dune.tex}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Temperature Monitoring System (TMS) Design}
+\label{sec:design}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\input{tms_design.tex}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{RTD Calibration}
+\label{sec:calib}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\input{rtd_calibration.tex}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{TMS Fabrication}
+\label{sec:fab}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\input{tms_fabrication.tex}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Conclusions}
+\label{sec:conc}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\input{conclusions.tex}
+
+% ==========================================
+% References
+% ==========================================
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+\end{document}

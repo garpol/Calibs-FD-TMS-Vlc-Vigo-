@@ -1,19 +1,41 @@
 \subsection{Sensor Distribution}
 \label{sec:sensor_distribution}
 
-Figure~\ref{fig:rtdtable} summarizes the distribution of temperature sensors across the ProtoDUNE prototypes and the DUNE Far Detector modules (FD-HD and FD-VD). The RTD subsystems include:
+Table~\ref{tab:rtd_distribution} summarizes the distribution of temperature sensors across the ProtoDUNE prototypes at CERN (PD-HD and PD-VD) and the DUNE Far Detector baseline established at the February 2026 RTD Production Readiness Review (FD-HD and FD-VD). In the Far Detector modules, the RTD subsystems are organized as follows:
 \begin{itemize}
-    \item \textbf{Anode Plane Assemblies (APAs, FD-HD):} 468 high-precision RTDs distributed across the 156 APAs, complemented by 150 standard frame RTDs.
-    \item \textbf{Cryogenic Pipes and Inlets:} High-precision RTDs monitoring the liquid argon injection inlets and return pipes (using PT-103 and compact PT-111 sensors).
-    \item \textbf{Purity Monitors, Pumps, Walls, and Ullage:} Dedicated RTDs placed on the purity monitors (PM), recirculation pumps (PP), cryostat membrane walls, and gas-phase ullage arrays.
+    \item \textbf{Anode Plane Assemblies (APAs, FD-HD only):} Each of the 150 installed APAs carries four sensors in two configurations: 75 Type-B APAs equipped with four high-precision RTDs, and 75 Type-A APAs equipped with two high-precision RTDs and two standard frame RTDs (450 high-precision and 150 standard RTDs installed). Six additional spare APA kits (3 Type-A and 3 Type-B) are also produced, bringing the total APA production to 156 kits (468 high-precision and 156 standard RTDs).
+    \item \textbf{LAr Inlets and Pipes:} 16 high-precision RTDs per Far Detector module installed inside the liquid argon return pipes to monitor the incoming LAr temperature directly.
+    \item \textbf{Gas Arrays (Ullage):} Nine vertical arrays per Far Detector module in the gas phase, each instrumented with 18 sensors (4 high-precision RTDs near the liquid--gas interface and 14 standard RTDs in the upper ullage, totaling 36 high-precision and 126 standard RTDs per module).
+    \item \textbf{Purity Monitors, Pumps, and Cryostat Walls:} Each Far Detector module includes 8 high-precision RTDs on the purity monitors (PrM), 6 high-precision RTDs on the three recirculation pumps (2 sensors per pump), and 24 standard RTDs mounted on two opposite corners of the cryostat membrane wall (12 sensors per corner).
 \end{itemize}
 
-\begin{figure}[H]
+\begin{table}[H]
     \centering
-    \includegraphics[width=0.75\linewidth]{figures/rtdssummary.png}
-    \caption{Summary of temperature sensors across subsystems in the ProtoDUNE prototypes (PD-HD, PD-VD) and DUNE Far Detector modules (FD-HD, FD-VD).}
-    \label{fig:rtdtable}
-\end{figure}
+    \caption{Distribution of temperature sensors across detector subsystems in the ProtoDUNE prototypes (PD-HD, PD-VD) and DUNE Far Detector modules (FD-HD, FD-VD). For FD-HD and FD-VD, values in parentheses indicate the split between high-precision and standard RTDs $(\text{prec.}/\text{std.})$.}
+    \label{tab:rtd_distribution}
+    \resizebox{\linewidth}{!}{%
+    \begin{tabular}{lcccccccc}
+        \toprule
+        Detector & PrM & Inlets / Pipes & APAs & Gas Arrays (Ullage) & T-Gradients & Pumps & Wall & Total RTDs (prec./std.) \\
+        \midrule
+        PD-HD & 6 & $4 + 8^{\text{a}}$ & 16 & 36 & $48 + 24^{\text{b}}$ & 2 & 5 & 149 \\
+        PD-VD & 6 & 0 & 0 & 0 & $54 + 12$ & 0 & 0 & 72 \\
+        \midrule
+        FD-HD & 8 (8/0) & 16 (16/0) & $600^{\text{c}}$ (450/150) & $162^{\text{d}}$ (36/126) & 0 & 6 (6/0) & 24 (0/24) & \textbf{816} (516/300) \\
+        FD-VD & 8 (8/0) & 16 (16/0) & 0 & $162^{\text{d}}$ (36/126) & $0^{\text{e}}$ & 6 (6/0) & 24 (0/24) & \textbf{216} (66/150) \\
+        \bottomrule
+    \end{tabular}%
+    }
+    \vspace{4pt}
+    \begin{minipage}{\linewidth}
+        \footnotesize
+        $^{\text{a}}$ 4 sensors at the LAr inlets plus 8 sensors along the return pipes.\\
+        $^{\text{b}}$ 48 RTDs on the static vertical profiler plus 24 RTDs on the dynamic vertical profiler.\\
+        $^{\text{c}}$ Installed across 150 APAs (75 Type-B with 4 precision RTDs and 75 Type-A with 2 precision + 2 standard frame RTDs). Including 6 spare APA kits (156 kits in total), production comprises 468 precision and 156 standard frame RTDs.\\
+        $^{\text{d}}$ Nine gas-phase arrays of 18 RTDs each (4 high-precision and 14 standard RTDs per array).\\
+        $^{\text{e}}$ Vertical temperature gradients in the FD-VD active volume are monitored instead with 1350 FBG optical fiber sensors (15 vertical arrays $\times$ 3 fibers $\times$ 30 FBGs/fiber).
+    \end{minipage}
+\end{table}
 
 \subsection{RTD Readout}
 \label{sec:RTD_readout}

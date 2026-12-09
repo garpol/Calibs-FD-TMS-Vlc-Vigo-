@@ -1,0 +1,17 @@
+% Dedicated section for the 3D CFD thermal modeling of the calibration box (Universidade de Vigo)
+% All experimental setup dimensions (Section~\ref{sec:exp_setup}), intra-run RMS V-profiles (Eq.~\eqref{eq:intra_rms}, Figure~\ref{fig:vigo_set59}),
+% and inter-run repeatability vs. circular distance (Eq.~\eqref{eq:set_matrices}, Figure~\ref{fig:dist}) are already defined in Section~\ref{sec:calib}.
+
+To complement the laboratory measurements and understand the heat transfer inside the calibration setup, a three-dimensional Computational Fluid Dynamics (CFD) model of the box and its nested containers has been developed. The model reproduces the geometry described in Section~\ref{sec:exp_setup}---outer polystyrene insulation, PTFE vessel, double-walled PLA cylinder, and inner aluminum capsule---together with the liquid nitrogen ($\text{LN}_2$) bath and boil-off gas phase.
+
+The thermal simulations address three main aspects of the calibration procedure:
+\begin{enumerate}
+    \item \textbf{Convection damping across nested barriers:} Evaluating how the concentric cylindrical walls reduce natural convection loops driven by external heat leaks through the insulation and top cable feedthroughs.
+    \item \textbf{Cooldown and thermal stabilization window:} Modeling the thermal relaxation of the nested volumes after immersion in $\text{LN}_2$ and the boil-off rate during a 40-minute run, providing a physical basis for the 20--40~minute stable analysis window.
+    \item \textbf{Residual azimuthal temperature gradients along the crown:} Analyzing the sub-millikelvin temperature distribution along the 12-sensor crown inside the aluminum capsule and comparing the simulated dispersion with both the intra-run V-shaped RMS profiles (Figure~\ref{fig:vigo_set59}) and the inter-run repeatability dependence on circular distance (Figure~\ref{fig:dist}).
+\end{enumerate}
+
+% Subsections to be expanded by the Universidade de Vigo simulation team once the final CFD runs are completed:
+% \subsection{Computational Domain, Boundary Conditions, and Phase-Change Model}
+% \subsection{Transient Stabilization and Convection Suppression}
+% \subsection{Comparison with Experimental Crown Measurements}

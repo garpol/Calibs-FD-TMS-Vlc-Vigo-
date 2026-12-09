@@ -1,55 +1,14 @@
-%% This is file `elsarticle-template-1-num.tex',
-%%
-%% Copyright 2009 Elsevier Ltd
-%%
-%% This file is part of the 'Elsarticle Bundle'.
-%% ---------------------------------------------
-%%
-%% It may be distributed under the conditions of the LaTeX Project Public
-%% License, either version 1.2 of this license or (at your option) any
-%% later version.  The latest version of this license is in
-%%    http://www.latex-project.org/lppl.txt
-%% and version 1.2 or later is part of all distributions of LaTeX
-%% version 1999/12/01 or later.
-%%
-%% Template article for Elsevier's document class `elsarticle'
-%% with numbered style bibliographic references
-%%
-%% $Id: elsarticle-template-1-num.tex 149 2009-10-08 05:01:15Z rishi $
-%% $URL: http://lenova.river-valley.com/svn/elsbst/trunk/elsarticle-template-1-num.tex $
-%%
 \documentclass[preprint,11pt]{elsarticle}
 
-%% Use the option review to obtain double line spacing
-%% \documentclass[preprint,review,12pt]{elsarticle}
-
-%% Use the options 1p,twocolumn; 3p; 3p,twocolumn; 5p; or 5p,twocolumn
-%% for a journal layout:
-%% \documentclass[final,1p,times]{elsarticle}
-%% \documentclass[final,1p,times,twocolumn]{elsarticle}
-%% \documentclass[final,3p,times]{elsarticle}
-%% \documentclass[final,3p,times,twocolumn]{elsarticle}
-%% \documentclass[final,5p,times]{elsarticle}
-%% \documentclass[final,5p,times,twocolumn]{elsarticle}
-
-%% The graphicx package provides the includegraphics command.
 \usepackage{graphicx}
-%% The amssymb package provides various useful mathematical symbols
 \usepackage{amssymb}
 \usepackage{subcaption}
 \usepackage{float}
 \usepackage{booktabs}
 \usepackage{url}
-%% The amsthm package provides extended theorem environments
-%% \usepackage{amsthm}
-
-%% The lineno packages adds line numbers. Start line numbering with
-%% \begin{linenumbers}, end it with \end{linenumbers}. Or switch it on
-%% for the whole article with \linenumbers after \end{frontmatter}.
 \usepackage{lineno}
 \usepackage{newtxtext,newtxmath,amsmath,fixme}
 
-%%%%%%
 \usepackage{tikz}
 \usetikzlibrary{shapes.geometric, arrows.meta, positioning}
 
@@ -57,28 +16,6 @@
 \tikzstyle{process} = [rectangle, minimum width=2.5cm, minimum height=1cm, text centered, draw=black, fill=blue!10]
 \tikzstyle{decision} = [diamond, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=yellow!20]
 \tikzstyle{arrow} = [thick,->,>=stealth]
-%%%%%%%%%%%%%%%%%%%%
-
-%% natbib.sty is loaded by default. However, natbib options can be
-%% provided with \biboptions{...} command. Following options are
-%% valid:
-
-%%   round  -  round parentheses are used (default)
-%%   square -  square brackets are used   [option]
-%%   curly  -  curly braces are used      {option}
-%%   angle  -  angle brackets are used    <option>
-%%   semicolon  -  multiple citations separated by semi-colon
-%%   colon  - same as semicolon, an earlier confusion
-%%   comma  -  separated by comma
-%%   numbers-  selects numerical citations
-%%   super  -  numerical citations as superscripts
-%%   sort   -  sorts multiple citations according to order in ref. list
-%%   sort&compress   -  like sort, but also compresses numerical citations
-%%   compress - compresses without sorting
-%%
-%% \biboptions{comma,round}
-
-% \biboptions{}
 
 \journal{Nuclear Instruments and Methods A}
 
@@ -86,30 +23,35 @@
 
 \begin{frontmatter}
 
-%% Title, authors and addresses
+\title{Design, calibration and thermal modeling of the DUNE Far Detector Temperature Monitoring System}
 
-%\title{Millikelvin precise temperature monitoring system for the ProtoDUNE-SP LArTPC detector at CERN}
+\author[ific]{J.~\'Alvarez}
+\author[uvigo]{A.~Bell\'on}
+\author[ific]{S.~Ben\'itez}
+\author[ific]{J.~Cap\'o}
+\author[ific]{A.~Cervera}
+\author[ific]{V.~Garc\'ia}
+\author[ific]{J.~Soto}
+\author[ific]{S.~Teruel}
+\author[ific]{N.~Yahlali}
+% Add remaining co-authors from Vigo / IFIC as needed
 
-\title{Design, calibration and fabrication of the DUNE Far Detector Temperature Monitoring System}
-
-%\author[ific]{J. \'Alvarez, H. Amar, C. Ben\'itez, J. Cap\'o, A. Cervera, J. Mart\'in-Albo, L. Molina, M. Sorel, J. Soto,  M. Tuzi, J. Ure\~na, N. Yahlali  }
-
-% More authors to be added
-\author{ 
-J. Álvarez, S. Benítez, J. Capó, A. Cervera, V. García, J. Soto, S. Teruel, N. Yahlali ... (añadir Vigo)}
-
-\affiliation{
-    organization={Instituto de Física Corpuscular (IFIC), CSIC--Universitat de València},
+\affiliation[ific]{
+    organization={Instituto de F\'isica Corpuscular (IFIC), CSIC--Universitat de Val\`encia},
     city={Valencia},
     country={Spain}
 }
 
-% \address[ific]{Instituto de F\'isica Corpuscular, CSIC \& University of Valencia, Spain}
+\affiliation[uvigo]{
+    organization={Universidade de Vigo},
+    city={Vigo},
+    country={Spain}
+}
 
 \date{\today}
 
 \begin{abstract}
-Precise temperature monitoring at the millikelvin level is essential for the operation and characterization of large-scale Liquid Argon Time Projection Chambers (LArTPCs), such as the Far Detector modules of the Deep Underground Neutrino Experiment (DUNE). Accurate mapping of temperature gradients within the liquid argon bulk is required both to monitor the stability of the electron drift velocity and to validate Computational Fluid Dynamics (CFD) models of the cryogen recirculation and purification system. In this article, we present the design, calibration methodology, and fabrication of the Temperature Monitoring System (TMS) for the DUNE Far Detector modules, encompassing 600 high-precision Resistance Temperature Detectors (RTDs) and 150 standard frame sensors. We describe the low-noise multiplexed readout electronics, the thermal design and computational simulations of the cryogenic calibration setup, and the hierarchical multi-round calibration tree method implemented in liquid nitrogen. Results from the calibration campaign demonstrate run-to-run repeatability standard deviations below $1~\text{mK}$ across calibration rounds and a sensor validation rate exceeding $95\%$, fulfilling the stringent DUNE thermometry requirements.
+Precise temperature monitoring at the millikelvin level is required for the operation of large Liquid Argon Time Projection Chambers (LArTPCs), such as the Far Detector modules of the Deep Underground Neutrino Experiment (DUNE). Measuring small temperature gradients in the liquid argon bulk is necessary to track the electron drift velocity and to validate Computational Fluid Dynamics (CFD) simulations of the cryogen recirculation system. Building on the methodology developed for ProtoDUNE, this work presents the design and mass calibration campaign of the DUNE Far Detector Temperature Monitoring System (TMS), together with three-dimensional thermal simulations of the cryogenic calibration setup. We describe the four-wire multiplexed readout system, the nested calibration container used in liquid nitrogen ($\text{LN}_2$), and the multi-round calibration tree method applied to calibrate hundreds of Resistance Temperature Detectors (RTDs). Results from the completed FD-HD calibration sets show run-to-run repeatability standard deviations below $1~\text{mK}$ and a sensor acceptance rate above $95\%$, meeting the DUNE thermometry requirements.
 \end{abstract}
 
 \begin{keyword}
@@ -149,6 +91,13 @@ Cryogenic thermometry \sep Liquid Argon Time Projection Chamber (LArTPC) \sep DU
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \input{rtd_calibration.tex}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Thermal Simulations of the Calibration Setup}
+\label{sec:simulations}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\input{thermal_simulations.tex}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{TMS Fabrication}

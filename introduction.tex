@@ -1,11 +1,9 @@
+Temperature monitoring at the millikelvin level is an important tool for large Liquid Argon Time Projection Chambers (LArTPCs), such as the Far Detector modules of the Deep Underground Neutrino Experiment (DUNE)~\cite{abi2020deepundergroundneutrinoexperiment,dunecollaboration2023dunefardetectorvertical}. In a LArTPC, the drift velocity of ionization electrons depends on the liquid argon temperature (by about $-0.2\%/\text{K}$ near $87~\text{K}$). In addition, mapping the temperature distribution inside the cryostat allows monitoring the liquid argon recirculation and purification flow. Computational Fluid Dynamics (CFD) models of the DUNE cryostats predict vertical temperature gradients of only $\sim 20~\text{mK}$ across the active volume, which requires relative temperature measurements with an accuracy better than $2\text{--}5~\text{mK}$~\cite{abi2020deepundergroundneutrinoexperiment,dunecollaboration2023dunefardetectorvertical}.
+
+The DUNE Temperature Monitoring System (TMS) is based on the experience gained with the ProtoDUNE detectors at CERN~\cite{Molina2022ProtoDUNETMS} and on the cryogenic RTD cross-calibration technique described in Ref.~\cite{Antonova2026Millikelvin}. While previous works focused on the prototype systems and the validation of the cross-calibration concept, equipping the DUNE Far Detector modules requires scaling the procedure to calibrate hundreds of sensors in a reproducible way, as well as understanding in detail the residual thermal gradients inside the calibration bath.
+
+This paper complements Refs.~\cite{Molina2022ProtoDUNETMS,Antonova2026Millikelvin} in two main aspects:
 \begin{itemize}
-    \item \textbf{Context and motivation:} Importance of millikelvin-level temperature monitoring in large-scale Liquid Argon Time Projection Chambers (LArTPCs)~\cite{abi2020deepundergroundneutrinoexperiment}.
-    \item \textbf{Physical impact in LArTPCs:}
-    \begin{itemize}
-        \item Electron drift velocity dependence on liquid argon temperature ($\sim -0.2\%/\text{K}$ near $87~\text{K}$).
-        \item Monitoring of liquid argon recirculation, mixing, and purification efficiency.
-        \item Validation of Computational Fluid Dynamics (CFD) models predicting vertical temperature gradients of $\sim 20~\text{mK}$ (requiring sensor accuracy better than $2\text{--}5~\text{mK}$)~\cite{dunecollaboration2023dunefardetectorvertical}.
-    \end{itemize}
-    \item \textbf{Background:} Experience and heritage from the ProtoDUNE-SP and ProtoDUNE-HD/VD Temperature Monitoring Systems at CERN~\cite{CerveraVillanueva2022ProtoDUNETMS}.
-    \item \textbf{Scope of this work:} Design of the DUNE Far Detector Temperature Monitoring System (TMS), thermal simulations of the calibration setup, mass calibration campaign of 600 high-precision RTDs and 150 frame sensors, and sensor assembly fabrication.
+    \item \textbf{Mass RTD calibration campaign:} Design, automation, and results of the multi-round hierarchical calibration trees in liquid nitrogen ($\text{LN}_2$) developed to calibrate the sensor inventory for the DUNE Far Detector modules.
+    \item \textbf{Thermal modeling of the calibration box:} Three-dimensional CFD simulations of the nested calibration containers, used to study convection suppression, thermal stabilization times, and small azimuthal temperature variations along the sensor crown, and their comparison with laboratory data.
 \end{itemize}

@@ -1,10 +1,6 @@
+In this work, we have presented the readout design, mass cryogenic calibration methodology, and thermal modeling framework for the DUNE Far Detector Temperature Monitoring System, extending the prototype methods developed for ProtoDUNE~\cite{Molina2022ProtoDUNETMS,Antonova2026Millikelvin} to production scale:
 \begin{itemize}
-    \item \textbf{System design and readout:} Successful implementation of the 24-channel multiplexed readout system and electronic channel calibration using $20~\Omega$ precision resistors.
-    \item \textbf{Calibration setup and thermal simulations:} Validation of the four-volume concentric calibration box, suppressing convective disturbances and ensuring thermal stability within the 20--40~min analysis window.
-    \item \textbf{Mass calibration campaign:}
-    \begin{itemize}
-        \item Completion of the hierarchical calibration tree methodology for FD-HD (525 validated high-precision RTDs across 49 Round~1 sets), FD-VD (72-sensor two-round tree), and 150 standard frame sensors.
-        \item High sensor validation yield ($>95\%$, with only $4.9\%$ discarded sensors after the rescue sets).
-        \item Run-to-run repeatability standard deviations below $1~\text{mK}$ ($\mu = 0.94~\text{mK}$ in Round~1, $\mu = 0.75~\text{mK}$ in Round~2) and cumulative calibration uncertainties fulfilling DUNE requirements.
-    \end{itemize}
+    \item \textbf{Readout and channel calibration:} A 24-channel four-wire multiplexed readout system driven by a single $1~\text{mA}$ current source is used together with a $20~\Omega$ precision-resistor calibration tree to remove residual electronic channel offsets.
+    \item \textbf{Cryogenic setup and spatial characterization:} The four-volume concentric $\text{LN}_2$ calibration box keeps intra-run pairwise fluctuations in the 20--40~minute window around $0.3\text{--}0.6~\text{mK}$ across the 12-sensor crown. Both intra-run RMS profiles and inter-run errors show a clear dependence on circular separation along the crown, motivating the assignment of each sensor to its nearest local bridge reference and providing a direct benchmark for 3D CFD simulations of the setup.
+    \item \textbf{Mass calibration campaign:} Across the completed FD-HD high-precision sets in $\text{LN}_2$ (525 validated sensors in Round~1, Round~2 Sets~49--55, Round~3 Set~57, and reference Set~58), over $95\%$ of the tested RTDs pass quality cuts. The run-to-run repeatability averages $\mu = 0.94~\text{mK}$ in Round~1 and $\mu = 0.75~\text{mK}$ in Round~2, resulting in cumulative multi-round uncertainties well below the $2\text{--}5~\text{mK}$ DUNE Far Detector requirement.
 \end{itemize}

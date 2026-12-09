@@ -1,36 +1,38 @@
 \subsection{Sensor Distribution}
 \label{sec:sensor_distribution}
 
+Figure~\ref{fig:rtdtable} summarizes the distribution of temperature sensors across the ProtoDUNE prototypes and the DUNE Far Detector modules (FD-HD and FD-VD). The RTD subsystems include:
 \begin{itemize}
-    \item \textbf{Anode Plane Assemblies (APAs):} 468 high-precision RTDs across 156 APAs + 150 standard frame sensors.
-    \item \textbf{Vertical Temperature Gradient Monitors (T-Grad):} High-density vertical arrays mapping the vertical temperature profile.
-    \item \textbf{Cryogenic Pipes and Inlets:} Sensors monitoring LAr injection inlets and return pipes (including PT-111 sensors).
-    \item \textbf{Other Subsystems:} Gas Arrays (GA), Purity Monitors (PM), and LAr Recirculation Pumps (PP).
+    \item \textbf{Anode Plane Assemblies (APAs, FD-HD):} 468 high-precision RTDs distributed across the 156 APAs, complemented by 150 standard frame RTDs.
+    \item \textbf{Cryogenic Pipes and Inlets:} High-precision RTDs monitoring the liquid argon injection inlets and return pipes (using PT-103 and compact PT-111 sensors).
+    \item \textbf{Purity Monitors, Pumps, Walls, and Ullage:} Dedicated RTDs placed on the purity monitors (PM), recirculation pumps (PP), cryostat membrane walls, and gas-phase ullage arrays.
 \end{itemize}
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{figures/rtdssummary.png}
+    \caption{Summary of temperature sensors across subsystems in the ProtoDUNE prototypes (PD-HD, PD-VD) and DUNE Far Detector modules (FD-HD, FD-VD).}
+    \label{fig:rtdtable}
+\end{figure}
 
 \subsection{RTD Readout}
 \label{sec:RTD_readout}
 
-A stable four-wire readout system was implemented to measure temperatures accurately. It delivers the same excitation current to all sensors sequentially, reducing systematic differences between channels. The system includes:
-
+A four-wire multiplexed readout system is used to measure all sensors under identical electrical conditions~\cite{Molina2022ProtoDUNETMS,Antonova2026Millikelvin}. Exciting all sensors sequentially with the same current source reduces channel-to-channel systematic differences. The readout chain (Figure~\ref{fig:read}) consists of:
 \begin{itemize}
-    \item \textbf{Current source:} REF102CU, adjustable $\pm 10~\text{nA}$, monitored with a Keithley 2001 multimeter, providing $1~\text{mA}$ to each sensor.
-    \item \textbf{Multiplexer:} ADG1407BRUZ, connecting up to 24 sensors using three multiplexers on one board. This allows all sensors to be read through the same ADC channels.
-    \item \textbf{DAQ system:} National Instruments CompactRIO-FPGA with NI-9238 input module, converting signals to temperature using the Callendar--Van Dusen equation and controlling the multiplexers.
+    \item \textbf{Current source:} A REF102CU precision source providing a stable $1~\text{mA}$ excitation current (adjustable within $\pm 10~\text{nA}$ and monitored with a Keithley 2001 multimeter).
+    \item \textbf{Multiplexer board:} Three ADG1407BRUZ multiplexers integrated on a custom card, allowing up to 24 four-wire sensors to be routed sequentially to the same ADC input.
+    \item \textbf{DAQ system:} A National Instruments CompactRIO-FPGA controller equipped with an NI-9238 voltage input module, which controls the multiplexer switching and converts measured resistances into temperature via the Callendar--Van Dusen relation.
 \end{itemize}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.5\linewidth]{figures/readout.png}
-    \caption{Current source and multiplexing card with 24 channels.}
+    \caption{Current source and 24-channel multiplexing readout card.}
     \label{fig:read}
 \end{figure}
 
 \subsection{Electronic Channel Calibration}
 \label{sec:elec_calib}
 
-\begin{itemize}
-    \item \textbf{Precision resistor campaign (\texttt{RESIST\_SET1--5}):} Two-round calibration tree in air using 60 precision resistors ($20~\Omega$, equivalent to Pt100 resistance at $\sim 77~\text{K}$).
-    \item \textbf{Channel offset correction:} Determination and subtraction of residual channel-to-channel electronic offsets across the readout boards.
-\end{itemize}
+Before calibrating the RTDs, residual electronic offsets between multiplexer channels are measured using precision $20~\Omega$ resistors (matching the resistance of a Pt100 sensor at $\sim 77~\text{K}$). Five calibration sets (\texttt{RESIST\_SET1}--\texttt{5}) were measured in air following a two-round tree scheme, so that small channel-to-channel readout offsets are determined and subtracted.

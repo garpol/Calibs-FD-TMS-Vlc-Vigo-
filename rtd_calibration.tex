@@ -1,250 +1,187 @@
 \subsection{Experimental Set-Up}
 \label{sec:exp_setup}
 
-Several configurations were tested to find an optimal setup for mass RTD calibration at cryogenic temperatures. After these trials, the final design was selected to control the bath temperature accurately and minimize thermal gradients induced by convective motion and boil-off. In this configuration, all sensors are positioned at the same vertical height to avoid hydrostatic and vertical temperature differences, and are arranged in a circular crown pattern to take advantage of the azimuthal symmetry inside the calibration capsule (Figure~\ref{fig:capsule}).
+Following the cross-calibration approach developed in Refs.~\cite{Molina2022ProtoDUNETMS,Antonova2026Millikelvin}, the cryogenic setup was designed to keep the liquid nitrogen ($\text{LN}_2$) bath as uniform and quiet as possible during mass RTD calibration. All sensors are placed at the same vertical height to avoid hydrostatic temperature differences, and are mounted in a circular crown inside an inner aluminum capsule to take advantage of cylindrical symmetry (Figure~\ref{fig:capsule}).
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.5\linewidth]{figures/capsula.png}
-    \caption{\textbf{Left:} The four concentric volumes of the calibration setup. \textbf{Center:} View of one of the central reference sensors and two crown sensors. \textbf{Right:} Complete arrangement showing the 12 crown sensors plus the 2 central reference sensors.}
+    \includegraphics[width=0.55\linewidth]{figures/capsula.png}
+    \caption{\textbf{Left:} The four concentric volumes of the calibration setup. \textbf{Center:} View of one central reference sensor and two crown sensors. \textbf{Right:} Complete holder arrangement with 12 crown sensors and 2 central reference sensors.}
     \label{fig:capsule}
 \end{figure}
 
-The same cylindrical symmetry is maintained across the surrounding nested containers, providing multiple concentric thermal buffers that strongly suppress convection within the inner measurement volume. Temperature measurements are recorded using the multiplexed readout system described in Section~\ref{sec:RTD_readout}, ensuring stable and accurate data collection across all channels.
-
-The main components of the setup, from outside to inside, are:
+The same cylindrical geometry is repeated across nested containers, creating concentric thermal barriers that damp natural convection inside the measurement volume. Temperature data are acquired with the four-wire multiplexed readout described in Section~\ref{sec:RTD_readout}. From outside to inside, the setup consists of (Figure~\ref{fig:box}):
 \begin{itemize}
-    \item \textbf{Polystyrene box:} External insulating enclosure of approximately $55 \times 35 \times 30~\text{cm}^3$, with $4.5~\text{cm}$ thick walls and a fitted lid.
-    \item \textbf{Polystyrene blocks:} Internal insulating blocks with a central cylindrical cavity ($12.5~\text{cm}$ diameter, $25~\text{cm}$ height) shaping the cryogen reservoir.
-    \item \textbf{Teflon (PTFE) container:} Cylindrical vessel ($12.5~\text{cm}$ diameter, $25~\text{cm}$ height, $2~\text{mm}$ wall thickness, $\sim 2~\text{L}$ volume) fitting tightly inside the polystyrene cavity.
-    \item \textbf{PLA cylinder:} 3D-printed cylindrical structure defining two concentric sub-volumes inside the PTFE container.
-    \item \textbf{Aluminum capsule:} High-conductivity inner cylinder ($7~\text{cm}$ diameter, $14~\text{cm}$ height, $1~\text{mm}$ wall thickness) placed inside the PLA cylinder to homogenize the local thermal environment.
-    \item \textbf{Sensor holder:} 3D-printed PLA fixture holding 14 sensors at a fixed height within the aluminum capsule—12 sensors arranged in a circular crown (channels 1--12) and 2 reference sensors at the center (channels 13--14)—with readout cables exiting through the top cover.
+    \item \textbf{Polystyrene box:} Outer insulating box of about $55 \times 35 \times 30~\text{cm}^3$, with $4.5~\text{cm}$ thick walls and a top lid.
+    \item \textbf{Polystyrene blocks:} Internal foam blocks with a central cylindrical cavity ($12.5~\text{cm}$ diameter, $25~\text{cm}$ height).
+    \item \textbf{Teflon (PTFE) vessel:} Cylindrical container ($12.5~\text{cm}$ diameter, $25~\text{cm}$ height, $2~\text{mm}$ wall thickness, $\sim 2~\text{L}$ volume) placed tightly inside the foam cavity.
+    \item \textbf{PLA cylinder:} 3D-printed double-walled cylinder dividing the PTFE vessel into two concentric sub-volumes.
+    \item \textbf{Aluminum capsule:} Inner cylinder ($7~\text{cm}$ diameter, $14~\text{cm}$ height, $1~\text{mm}$ wall thickness) placed inside the PLA cylinder to homogenize the temperature around the sensors.
+    \item \textbf{Sensor holder:} 3D-printed PLA support holding 14 RTDs at the same height inside the aluminum capsule: 12 sensors equally spaced around a circular crown (DAQ channels 1--12, separated by $30^\circ$) and 2 bath reference sensors at the center (channels 13--14), with cables routed through the top cover.
 \end{itemize}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.5\linewidth]{figures/calib_box.jpg}
-    \caption{External polystyrene box housing the nested concentric calibration containers.}
+    \caption{External polystyrene box housing the nested calibration containers.}
     \label{fig:box}
 \end{figure}
-
-
-\subsection{Computational Thermal Modeling of the Calibration Box}
-\label{sec:box_simulations}
-
-To complement the experimental characterization and understand the heat transfer mechanisms governing the setup, a computational thermal and fluid dynamics model of the calibration box and its concentric volumes was developed. The simulations model the three-dimensional geometry of the nested enclosures (polystyrene insulation, PTFE vessel, double-walled PLA cylinder, and inner aluminum capsule) together with the liquid nitrogen ($\text{LN}_2$) bath and the boil-off gas phase.
-
-The computational model evaluates:
-\begin{enumerate}
-    \item \textbf{Convection suppression across concentric barriers:} Quantification of how the nested cylindrical walls damp natural convection loops driven by external heat leaks through the box walls and top cable feedthroughs.
-    \item \textbf{Transient cooldown and stabilization dynamics:} Simulation of the thermal relaxation time of the nested volumes following $\text{LN}_2$ filling, reproducing the transition from the initial cooldown phase to the quasi-stationary thermal regime observed experimentally between 20 and 40~minutes.
-    \item \textbf{Spatial temperature uniformity within the capsule:} Assessment of residual radial and azimuthal temperature gradients across the 12-sensor crown and the central reference position inside the aluminum capsule, providing a physical basis for the proximity-based reference assignment and the spatial error dependence analyzed in Section~\ref{sec:data_analysis}.
-\end{enumerate}
 
 
 \subsection{Experimental Procedure}
 \label{sec:exp_procedure}
 
-The mass RTD calibration follows a hierarchical, multi-round approach structured as a calibration tree. Each node of the tree corresponds to a calibration set of 12 crown sensors evaluated simultaneously inside the aluminum capsule, accompanied by two central bath reference sensors (channels 13 and 14). The two central reference sensors are rotated approximately every six sets (using a pool of 12 dedicated reference probes across the campaign) to prevent excessive mechanical and thermal wear from repeated cryogenic cycling while maintaining traceability across sets.
+Mass calibration is organized into sets of 12 crown sensors measured together with 2 central bath reference probes. To avoid mechanical wear and thermal drift from repeated cryogenic immersions, the two central reference probes are rotated approximately every six sets (around 24 baths) from a dedicated pool of 12 reference RTDs.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.5\linewidth]{figures/logfile.png}
-    \caption{Excerpt of the experimental calibration logbook tracking set composition, central reference probes, bath counts, and run quality flags.}
+    \includegraphics[width=0.6\linewidth]{figures/logfile.png}
+    \caption{Excerpt of the calibration logbook recording sensor channel assignments, central reference probes, cumulative bath counts, and run quality flags.}
     \label{fig:log}
 \end{figure}
 
-As shown in Figure~\ref{fig:log}, the experimental logbook records the sensor ID mapping, the cumulative number of $\text{LN}_2$ baths undergone by each central reference sensor, and the start and end timestamps of every run. Any run that exhibits thermal instabilities or hardware issues is flagged as invalid (\texttt{BAD}) and repeated until four valid calibration runs are obtained for each set.
+As shown in Figure~\ref{fig:log}, every run is logged with its channel-to-sensor mapping, timestamps, and cumulative number of $\text{LN}_2$ cycles of the central references. Runs showing thermal instabilities or readout issues are marked as \texttt{BAD} and repeated until four valid runs are collected for each set.
 
-The standard experimental protocol for each calibration set proceeds as follows:
+The standard procedure for each calibration set has six steps:
 \begin{enumerate}
-    \item \textbf{Box Pre-Cooling:} 
-    Before introducing the sensor capsule, the external box and concentric volumes are pre-cooled with liquid nitrogen and allowed to stabilize for 40~minutes, establishing a cold, thermally uniform environment.
-
-    \item \textbf{Capsule Preparation and Gradual Cooling:} 
-    The 12 crown sensors and 2 central reference sensors are mounted in the aluminum capsule. The capsule is slowly lowered into the pre-cooled nitrogen vapor above the liquid surface, cooling gradually over approximately 15~minutes down to $\sim 85~\text{K}$ to avoid thermal shock. Once this temperature is reached, the capsule is fully immersed in liquid nitrogen, bringing the sensors to the saturation temperature of $\sim 77~\text{K}$.
-
-    \item \textbf{Nitrogen Compensation and Stabilization:} 
-    Additional $\text{LN}_2$ is poured to compensate for boil-off losses during capsule insertion, and the top insulating covers are sealed around the exiting cables. The fully immersed capsule remains undisturbed for a 40-minute acquisition run. Only the last 20~minutes of the run (the 20--40~min window) are used for calibration constant extraction, as full thermal equilibrium is guaranteed during this interval.
-
-    \item \textbf{Post-Run Heating:} 
-    After completing a run, the capsule is extracted from the bath and warmed using a hot-air blower ($100\,^\circ\text{C}$) inside a protective enclosure until all sensors reach a uniform temperature of $\sim 255~\text{K}$, preventing moisture condensation before the next immersion cycle.
-
-    \item \textbf{Repetition of Runs:} 
-    Four independent immersion runs are performed for each set—typically within the same day to minimize ambient pressure variations—to evaluate run-to-run offset reproducibility across full thermal cycles.
-
-    \item \textbf{Data Acquisition and Storage:} 
-    Temperature readings from the 14 active channels are continuously digitized by the DAQ system and stored on CERNBox, cross-referenced with the master logbook for automated processing.
+    \item \textbf{Box pre-cooling:} Before inserting the sensors, the box and nested vessels are filled with $\text{LN}_2$ and left to cool for 40~minutes.
+    \item \textbf{Gradual capsule cooling:} The 14 sensors are mounted in the aluminum capsule and lowered slowly into the cold nitrogen vapor above the liquid for about 15~minutes until reaching $\sim 85~\text{K}$, avoiding thermal shock. The capsule is then fully immersed in $\text{LN}_2$ ($\sim 77~\text{K}$).
+    \item \textbf{Level compensation and 40-minute run:} $\text{LN}_2$ is topped up to compensate for boil-off during insertion, and the top covers are closed around the cables. Data are recorded for 40~minutes without disturbing the bath. Only the last 20~minutes (the 20--40~min window) are used to extract calibration constants, once thermal equilibrium is reached.
+    \item \textbf{Post-run warming:} After each run, the capsule is removed from the bath and warmed with a hot-air blower ($100\,^\circ\text{C}$) inside an enclosure up to $\sim 255~\text{K}$ to prevent moisture condensation before the next immersion.
+    \item \textbf{Run repetition:} Four independent immersion runs are performed per set---usually on the same day to keep ambient pressure conditions similar---to measure run-to-run offset repeatability across complete thermal cycles.
+    \item \textbf{Data storage:} Readings from the 14 channels are continuously digitized and stored on CERNBox, linked to the master logbook for automated analysis.
 \end{enumerate}
 
 
-\subsection{Data Analysis}
+\subsection{Data Analysis and Spatial Behavior on the Crown}
 \label{sec:data_analysis}
 
-Temperature measurements are processed through an automated Python analysis pipeline (\texttt{RTD\_Calibration\_VGP}) designed to clean, validate, and extract calibration constants from the thermally stable window of each run.
-
-The workflow automatically locates the raw data files, standardizes timestamps into \texttt{datetime} objects, and applies quality-control filters: unphysical readings outside the valid cryogenic/ambient range ($70~\text{K}$ to $320~\text{K}$) or corrupted samples are converted to \texttt{NaN}, empty rows are dropped, and channels exceeding a configurable threshold of missing readings (e.g., $>40~\text{NaN}$ samples) are flagged and excluded. Each DAQ channel is mapped to its physical RTD sensor ID via the master logbook, excluding pre-cooling files (\texttt{\_pre}) and runs flagged as \texttt{BAD}.
+Raw temperature files are processed with a Python analysis package (\texttt{RTD\_Calibration\_VGP}). The pipeline parses timestamps, maps DAQ channels to physical sensor IDs using the logbook, excludes pre-cooling files (\texttt{\_pre}) and runs flagged as \texttt{BAD}, and applies basic quality checks: readings outside the valid range ($70~\text{K}$ to $320~\text{K}$) are masked as \texttt{NaN}, and channels with excessive missing samples ($>40~\text{NaN}$ points) or constant readings are flagged.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.5\linewidth]{figures/temp.png}
-    \caption{Temperature readings from Set~59 during Run~1, showing the 12 crown sensors and the 2 central reference sensors. Vertical red and blue lines mark the 20--40~min analysis window selected for thermal stability.}
+    \includegraphics[width=0.65\linewidth]{figures/temp.png}
+    \caption{Absolute temperature readings from Set~59 during Run~3 for the 12 crown sensors and the 2 central reference sensors. Vertical red and blue dashed lines mark the 20--40~min analysis window.}
     \label{fig:temp}
 \end{figure}
 
-An example of the recorded absolute temperatures during a 40-minute calibration run is shown in Figure~\ref{fig:temp} (Set~59, Run~1). The vertical red and blue lines delimit the 20--40~minute stable analysis window; beyond 40~minutes, $\text{LN}_2$ evaporation begins to degrade bath stability. Between calibration runs, the pre-cooling and warming sequences are recorded solely for quality control, as illustrated in Figure~\ref{fig:cool}.
+Figure~\ref{fig:temp} shows an example of the absolute temperatures recorded during a 40-minute run (Set~59, Run~3). The red and blue vertical lines mark the 20--40~minute stable window; after about 40--45~minutes, $\text{LN}_2$ evaporation lowers the liquid level enough to start affecting bath stability. Cooling and warming curves between runs are recorded only as operational checks (Figure~\ref{fig:cool}).
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.5\linewidth]{figures/cooling.png}
-    \caption{Temperature versus time for the 14 sensors of Set~10 during the initial cooldown from ambient temperature ($300~\text{K}$) down to full immersion in liquid nitrogen.}
+    \includegraphics[width=0.55\linewidth]{figures/cooling.png}
+    \caption{Temperature versus time for the 14 sensors of Set~10 during cooldown from room temperature ($300~\text{K}$) to full immersion in liquid nitrogen.}
     \label{fig:cool}
 \end{figure}
 
-Within the 20--40~minute stable interval, pairwise temperature offsets among all 14 sensors are evaluated. To inspect intra-run stability visually, a baseline-centered offset plot is generated by subtracting the mean offset of the first minute of the stable window for each pair, as shown in Figure~\ref{fig:ofsets} (Set~59, Run~3). Complementarily, Figure~\ref{fig:raw} displays the uncentered raw pairwise temperature differences over the entire 40-minute run, revealing the absolute sensor-to-sensor offsets and their convergence into the 20--40~minute plateau.
+Within the 20--40~minute window, pairwise temperature differences are computed among all 14 sensors. Figure~\ref{fig:ofsets} shows the baseline-centered offsets for Set~59 (Run~3), obtained by subtracting the first-minute mean offset of the window to visualize short-term stability, while Figure~\ref{fig:raw} shows the raw uncentered differences over the full 40-minute run.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.5\linewidth]{figures/ofsettemp.png}
-    \caption{Centered pairwise temperature offsets among the 14 sensors of Set~59 during Run~3, showing tightly overlapping curves within the 20--40~minute stable window.}
+    \includegraphics[width=0.55\linewidth]{figures/ofsettemp.png}
+    \caption{Centered pairwise temperature offsets among the 14 sensors of Set~59 (Run~3) inside the 20--40~minute stable window.}
     \label{fig:ofsets}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.5\linewidth]{figures/rawofsets.png}
-    \caption{Raw pairwise temperature offsets for all 14 sensors in Set~59 during Run~3 over the full 40-minute acquisition period.}
+    \includegraphics[width=0.55\linewidth]{figures/rawofsets.png}
+    \caption{Raw pairwise temperature differences for all 14 sensors in Set~59 (Run~3) over the full 40-minute run.}
     \label{fig:raw}
 \end{figure}
 
-Quantitatively, for a given run, the mean temperature offset $\Delta T_{ij}$ between sensor $i$ and sensor $j$ over the $N$ samples in the stable window $[t_{\text{start}}, t_{\text{end}}]$ ($20\text{--}40~\text{min}$) is computed as:
+For a single run, the mean temperature offset $\Delta T_{ij}$ between sensor $i$ and sensor $j$ over the $N$ samples in the stable 20-minute window is:
 \begin{equation}
 \Delta T_{ij} = \frac{1}{N} \sum_{k=1}^{N} \left( T_i(t_k) - T_j(t_k) \right),
+\label{eq:mean_offset}
 \end{equation}
-where $\Delta T_{ii} = 0$ and $\Delta T_{ji} = -\Delta T_{ij}$, forming an antisymmetric $14 \times 14$ offset matrix:
-\begin{equation}
-\mathbf{\Delta T} =
-\begin{bmatrix}
-0 & \Delta T_{12} & \cdots & \Delta T_{1n} \\
--\Delta T_{12} & 0 & \cdots & \Delta T_{2n} \\
-\vdots & \vdots & \ddots & \vdots \\
--\Delta T_{1n} & -\Delta T_{2n} & \cdots & 0
-\end{bmatrix}.
-\end{equation}
-
-The short-term statistical fluctuation of each pairwise offset within the run is quantified by the root mean square (RMS) deviation $\epsilon_{ij}$ around the mean offset:
+which forms an antisymmetric $14 \times 14$ matrix ($\Delta T_{ii} = 0$, $\Delta T_{ji} = -\Delta T_{ij}$). The intra-run fluctuation around this mean offset is given by the centered root mean square (RMS) deviation $\epsilon_{ij}$:
 \begin{equation}
 \epsilon_{ij} = \sqrt{\frac{1}{N} \sum_{k=1}^{N} \left[ \left( T_i(t_k) - T_j(t_k) \right) - \Delta T_{ij} \right]^2 },
+\label{eq:intra_rms}
 \end{equation}
-which yields a symmetric $14 \times 14$ intra-run uncertainty matrix $\mathbf{\epsilon}$ with zero diagonal elements:
-\begin{equation}
-\mathbf{\epsilon} =
-\begin{bmatrix}
-0 & \epsilon_{12} & \cdots & \epsilon_{1n} \\
-\epsilon_{12} & 0 & \cdots & \epsilon_{2n} \\
-\vdots & \vdots & \ddots & \vdots \\
-\epsilon_{1n} & \epsilon_{2n} & \cdots & 0
-\end{bmatrix}.
-\end{equation}
-
-To monitor temporal stability dynamically throughout a run, the pairwise difference of each sensor relative to a local reference sensor is resampled in one-minute bins to compute its time-resolved RMS evolution, as illustrated in Figure~\ref{fig:rmss}.
+yielding a symmetric $14 \times 14$ intra-run uncertainty matrix with zero diagonal. Subtracting $\Delta T_{ij}$ removes the static manufacturing offset of each RTD pair (typically tens to hundreds of millikelvin before calibration) and isolates the temporal stability during the 20-minute window. To check for transient drifts during a run, $\epsilon_{ij}$ can also be monitored in one-minute bins, as shown in Figure~\ref{fig:rmss}.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.5\linewidth]{figures/rmstime.png}
-    \caption{Temporal evolution of the one-minute binned RMS of each active sensor relative to reference sensor 58374. The 20--40~minute stable window is delimited by vertical red and blue lines, with the mean window RMS indicated in each subplot title.}
+    \includegraphics[width=0.55\linewidth]{figures/rmstime.png}
+    \caption{One-minute binned RMS evolution of each sensor relative to sensor 58374 during a run of Set~59, with the 20--40~minute window marked by red and blue vertical lines.}
     \label{fig:rmss}
 \end{figure}
 
-At the calibration set level, data from the four valid runs of the same set are aligned to a common sensor indexing to evaluate inter-run reproducibility. For each sensor $i$ and run $r$, let $\mu_{i,r}$ and $\sigma_{i,r}$ denote the mean offset and intra-run standard deviation (in mK) relative to its assigned local reference over the 20--40~minute window. Outlying run measurements are automatically identified and filtered using a $3\times\text{IQR}$ (interquartile range) criterion. Across the $N_{\text{runs}}$ valid runs of the set, the combined offset $\bar{\mu}_i$ and the run-to-run repeatability standard deviation $\sigma_{\mathrm{rep},i}$ are obtained as:
-\begin{equation}
-\bar{\mu}_i = \frac{\sum_{r=1}^{N_{\text{runs}}} w_{i,r} \, \mu_{i,r}}{\sum_{r=1}^{N_{\text{runs}}} w_{i,r}}, 
-\qquad
-\sigma_{\mathrm{rep},i} = \sqrt{\frac{1}{N_{\text{runs}}-1}\sum_{r=1}^{N_{\text{runs}}} (\mu_{i,r} - \bar{\mu}_i)^2},
-\label{eq:set_repeatability}
-\end{equation}
-where the inverse-variance weights $w_{i,r} = 1/\sigma_{i,r}^2$ give greater weight to runs with higher internal stability, while $\sigma_{\mathrm{rep},i}$ (with Bessel's correction) quantifies the dispersion of the mean offset across independent immersion cycles.
-
-Generalizing Eq.~\eqref{eq:set_repeatability} to all sensor pairs $(i,j)$ within the set yields the $14 \times 14$ set-level calibration constant matrix $\mathbf{C}$ and its associated reproducibility error matrix $\mathbf{E}$:
-\begin{equation}
-C_{ij} = \frac{\sum_k w_{ijk} \, O_{ijk}}{\sum_k w_{ijk}} \quad \left(w_{ijk} = \frac{1}{R_{ijk}^2}\right),
-\qquad
-E_{ij} = \sqrt{\frac{1}{N_{\text{runs}}-1} \sum_k \big(O_{ijk} - C_{ij}\big)^2 },
-\end{equation}
-where $O_{ijk} = \Delta T_{ij}^{(k)}$ and $R_{ijk} = \epsilon_{ij}^{(k)}$ are the pairwise offset and RMS error in run $k$.
-
-From the repeatability analysis of each Round~1 set, the two crown sensors exhibiting the lowest repeatability dispersion ($\sigma_{\mathrm{rep}}$) are selected as \textit{bridge} (or \textit{raised}) sensors to advance to the next round of the calibration tree. Within each set, these two raised sensors serve as dynamic local references: every remaining crown sensor is calibrated relative to the spatially closest raised sensor along the circular holder, minimizing the physical separation between paired sensors.
-
-Figure~\ref{fig:rep37} shows a representative repeatability plot for Set~37 across its four runs. In this set, sensors \textbf{55084} and \textbf{55014} were selected as the two local bridge references (highlighted in red), and each remaining sensor is referenced to the nearest one in circular distance. While most sensors display tightly grouped curves with $\sigma_{\mathrm{rep}} < 1.5~\text{mK}$, \textbf{Sensor~6 (ID~55015)} exhibits a large inter-run spread ($\sigma_{\mathrm{rep}} > 3~\text{mK}$) and was flagged for exclusion. Throughout the campaign, a strict acceptance threshold was enforced: sensors with $\sigma_{\mathrm{rep}} > 5~\text{mK}$ in early sets (up to Set~18) and $\sigma_{\mathrm{rep}} > 3~\text{mK}$ from Set~19 onward were discarded from their original set.
+Examining $\epsilon_{ij}$ across the 12 crown sensors reveals a clear spatial dependence even within a single stable run. Figure~\ref{fig:vigo_set59} shows $\epsilon_{i,\mathrm{ref}}$ over the last 20~minutes of the four valid runs of Set~59 as a function of the relative sensor position along the circular crown (left: using crown channel~11, RTD~58370, as a fixed reference; right: averaged over all 12 crown references as a function of circular distance $d \in [0, 6]$, in steps of $30^\circ$). For any two distinct sensors ($d \ge 1$), there is a baseline readout noise floor of $\sim 0.28\text{--}0.30~\text{mK}$ ($\approx \sqrt{2}\,\sigma_{\mathrm{DAQ}}$), above which the RMS grows systematically with angular separation up to $d = 6$ ($180^\circ$), forming a characteristic V-shaped profile around the reference position. This behavior indicates the presence of small, slowly drifting azimuthal temperature differences (at the sub-millikelvin level) across opposite sides of the crown, which are studied with 3D thermal simulations in Section~\ref{sec:simulations}.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.55\linewidth]{figures/offset_repeatability_set_37.png}
-    \caption{Repeatability of temperature offsets for all sensors in Set~37 across four independent runs within the 20--40~minute analysis window. Sensors 55084 and 55014 serve as local bridge references.}
+    \includegraphics[width=0.92\linewidth]{figures/Set59_rms_vs_crown_distance_ref11.pdf}
+    \caption{Intra-run RMS deviation $\epsilon_{i,\mathrm{ref}}$ over the last 20~minutes for the four valid runs of Set~59 in $\text{LN}_2$. \textbf{Left:} V-shaped profiles relative to a single crown reference (channel~11, RTD~58370). \textbf{Right:} Mean pairwise RMS averaged over all 12 crown sensors as a function of circular distance $d$ (in $30^\circ$ steps).}
+    \label{fig:vigo_set59}
+\end{figure}
+
+At the calibration set level, the four valid runs are combined to evaluate run-to-run repeatability across independent immersions. For each sensor pair $(i,j)$, let $O_{ijk} = \Delta T_{ij}^{(k)}$ and $R_{ijk} = \epsilon_{ij}^{(k)}$ denote the mean offset and intra-run RMS in run $k$ ($k = 1,\dots,N_{\text{runs}}$). After filtering outlying points with a $3\times\text{IQR}$ (interquartile range) cut, the set-level calibration constant $C_{ij}$ and its run-to-run repeatability standard deviation $E_{ij}$ (denoted $\sigma_{\mathrm{rep},i}$ when sensor $j$ is the local reference assigned to sensor $i$) are computed as:
+\begin{equation}
+C_{ij} = \frac{\sum_{k=1}^{N_{\text{runs}}} w_{ijk} \, O_{ijk}}{\sum_{k=1}^{N_{\text{runs}}} w_{ijk}} \quad \left(w_{ijk} = \frac{1}{R_{ijk}^2}\right),
+\qquad
+E_{ij} = \sqrt{\frac{1}{N_{\text{runs}}-1} \sum_{k=1}^{N_{\text{runs}}} \big(O_{ijk} - C_{ij}\big)^2 }.
+\label{eq:set_matrices}
+\end{equation}
+
+In each Round~1 set, the two crown sensors with the lowest repeatability dispersion ($\sigma_{\mathrm{rep}}$) are selected as \textit{bridge} (or \textit{raised}) sensors to advance to the next calibration round. Within the set, every other crown sensor is referenced to whichever of the two bridge sensors is closer along the circular holder. Figure~\ref{fig:rep37} shows an example of the four-run repeatability curves for Set~37, where sensors 55084 and 55014 act as local bridge references. While most channels show $\sigma_{\mathrm{rep}} < 1.5~\text{mK}$, Sensor~6 (ID~55015) diverges across runs ($\sigma_{\mathrm{rep}} > 3~\text{mK}$) and is excluded. Across the campaign, sensors with $\sigma_{\mathrm{rep}} > 5~\text{mK}$ up to Set~18 and $\sigma_{\mathrm{rep}} > 3~\text{mK}$ from Set~19 onward were discarded from their initial set.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{figures/offset_repeatability_set_37.png}
+    \caption{Temperature offset repeatability across four runs in Set~37 (20--40~min window), using raised sensors 55084 and 55014 as local references.}
     \label{fig:rep37}
 \end{figure}
 
-To verify the benefit of assigning each sensor to its nearest local reference in the crown, we analyzed the dependence of the pairwise calibration error $E_{ij}$ on the circular separation distance between sensor pairs across all sets. As shown in Figure~\ref{fig:dist}, the calibration uncertainty increases systematically with circular separation distance inside the capsule, confirming the presence of small residual azimuthal thermal gradients and validating the nearest-reference assignment strategy.
+Figure~\ref{fig:dist} shows the inter-run repeatability error $E_{ij}$ as a function of circular distance $d \in [1, 6]$ aggregated over all pairs and sets. Consistent with the intra-run behavior seen in Figure~\ref{fig:vigo_set59}, the run-to-run dispersion also increases with angular separation around the crown, confirming that referencing each sensor to the closest local bridge probe reduces the calibration uncertainty.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.5\linewidth]{figures/distance.png}
-    \caption{Pairwise calibration reproducibility error as a function of the circular distance between sensor pairs inside the capsule, aggregated across calibration sets.}
+    \includegraphics[width=0.55\linewidth]{figures/distance.png}
+    \caption{Inter-run calibration repeatability error $E_{ij}$ as a function of circular distance between sensor pairs in the crown, aggregated across calibration sets.}
     \label{fig:dist}
 \end{figure}
 
 
-\subsubsection{Calibration Tree Method for Cumulative Temperature Offsets}
+\subsection{Multi-Round Calibration Trees}
 \label{sec:tree_method}
 
-Calibrating all 600 high-precision RTDs and 150 standard frame sensors required for the DUNE Far Detector modules demands a scalable hierarchical strategy, summarized in Figure~\ref{fig:rtdtable}. Specifically, the FD-HD module requires 468 high-precision RTDs for its 156 APAs (3 sensors per APA) plus 66 high-precision RTDs for auxiliary subsystems (534 sensors in total), along with 150 standard frame sensors. The FD-VD module requires an additional 66 high-precision RTDs (including 16 PT-111 sensors).
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.5\linewidth]{figures/rtdssummary.png}
-    \caption{Summary of RTDs required for the DUNE Far Detector subsystems.}
-    \label{fig:rtdtable}
-\end{figure}
-
-To accommodate the deployment schedule and sensor types of both detector modules, the calibration campaign is organized into three dedicated calibration trees:
-
+To calibrate the full DUNE Far Detector inventory without referencing every set directly to a single probe, sets are linked hierarchically into multi-round calibration trees:
 \begin{enumerate}
-    \item \textbf{FD-HD High-Precision Calibration Tree (4 Rounds):}
-    Shown in Figure~\ref{fig:tree}, the FD-HD tree is structured into four hierarchical rounds comprising 50 Round~1 sets (48 sets connected via raised bridge sensors plus Sets~1 and~2, whose 24 sensors were deployed early in the detector and are linked via the central reference hierarchy described in Section~\ref{sec:ref_hierarchy}), 8 Round~2 sets (Sets~49--56), 2 Round~3 sets (Sets~57 and~62), and 1 Round~4 set (Set~63). Notably, Sets~46, 47, and~48 were assembled from 36 ``rescued'' sensors that had been preliminarily discarded in earlier sets due to transient channel issues; when re-tested together, they demonstrated stable repeatability and were successfully reintegrated into the tree. In the standard branches of the tree, 2 raised sensors per Round~1 set advance from 6 parent sets to form each 12-sensor Round~2 set. In the left branch (Sets~49--54), 2 raised sensors per Round~2 set advance to form Round~3 Set~57, whereas in the right branch (Sets~55--56) 6 sensors per set advance to Round~3 Set~62, before merging into the final Round~4 reference set.
+    \item \textbf{FD-HD High-Precision Tree (4 Rounds):}
+    Figure~\ref{fig:tree} illustrates the four-round tree designed for the FD-HD high-precision RTDs, comprising 50 Round~1 sets (48 tree-connected sets plus Sets~1 and~2, whose 24 sensors were delivered early and are linked through the central references as explained in Section~\ref{sec:ref_hierarchy}), 8 Round~2 sets (Sets~49--56), 2 Round~3 sets (Sets~57 and~62), and 1 Round~4 closure set (Set~63). Sets~46, 47, and~48 were formed with 36 ``rescued'' sensors that had shown high dispersion in earlier sets due to temporary contact or bath issues and passed quality cuts when re-measured. In the main left branch (already completed up to Round~3 Set~57), 2 raised sensors per Round~1 set advance from 6 parent sets to form each 12-sensor Round~2 set (Sets~49--54), and 2 raised sensors per Round~2 set advance into Round~3 Set~57. In the smaller right branch, Round~2 Set~55 is also completed, while Sets~56, 62, and~63 remain scheduled to close the global tree.
 
-    \item \textbf{FD-VD High-Precision Calibration Tree (2 Rounds):}
-    A dedicated two-round tree (capacity for 72 sensors across 6 Round~1 sets: Sets~61, 66, 67, 68, 70, and~71, promoting 2 raised sensors per set into Round~2 Set~69) covers the 66 high-precision sensors required for the Vertical Drift module, including the 16 PT-111 sensors.
-
-    \item \textbf{Standard Frame Sensors Tree (2 Rounds):}
-    In parallel, the 150 standard APA frame sensors (\texttt{FRAME\_SET1}--\texttt{30}) are calibrated through a simplified two-round tree (Figure~\ref{fig:ststree}), which easily satisfies their less stringent accuracy requirements.
+    \item \textbf{Two-Round Trees for Standard Frame Sensors and FD-VD:}
+    For smaller sensor batches, a simpler two-round tree is sufficient. In particular, the 150 standard APA frame sensors are calibrated in a two-round tree (Figure~\ref{fig:ststree}, with 15 Round~1 sets already measured). An analogous two-round tree (6 Round~1 sets feeding 1 Round~2 set) is planned for the 66 high-precision sensors of FD-VD using the same setup and analysis pipeline.
 \end{enumerate}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.55\linewidth]{figures/statustree.png}
-    \caption{Structure and status of the multi-round calibration tree for the FD-HD high-precision RTDs.}
+    \includegraphics[width=0.65\linewidth]{figures/statustree.png}
+    \caption{Structure and current status of the four-round calibration tree for FD-HD high-precision RTDs (green: calibrated sets; red: remaining closure sets).}
     \label{fig:tree}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.55\linewidth]{figures/frameststree.png}
-    \caption{Simplified two-round calibration tree for the 150 standard APA frame sensors.}
+    \includegraphics[width=0.65\linewidth]{figures/frameststree.png}
+    \caption{Two-round calibration tree structure used for the standard APA frame sensors.}
     \label{fig:ststree}
 \end{figure}
 
-Across the multi-round tree, the cumulative temperature offset $\Delta T^{i}_{\mathrm{ABS},k}$ of a Round~1 sensor $i$ relative to the top-level absolute reference sensor ($\mathrm{ABS}$) along a specific path $k$ of raised bridge sensors is obtained by summing the intra-set calibration constants across consecutive rounds:
+\subsubsection{Multi-Path Cumulative Offset Calculation}
+
+Along a specific path $k$ of raised bridge sensors ($\mathrm{B1}, \mathrm{B2}, \mathrm{B3}$) connecting a Round~1 sensor $i$ to the top-level absolute reference sensor ($\mathrm{ABS}$), the cumulative temperature offset is the sum of the intra-set offsets across rounds:
 \begin{equation}
 \Delta T^{i}_{\mathrm{ABS},k} = \Delta T^{i}_{\mathrm{B1}} + \Delta T^{\mathrm{B1}}_{\mathrm{B2}} + \Delta T^{\mathrm{B2}}_{\mathrm{B3}} + \Delta T^{\mathrm{B3}}_{\mathrm{ABS}} = T^{i} - T_{\mathrm{ABS}},
 \end{equation}
-where $\mathrm{B1}, \mathrm{B2}, \mathrm{B3}$ denote the bridge (\textit{raised}) sensors selected in Rounds~1, 2, and~3 along path $k$. Since each set promotes multiple raised sensors (typically 2 per set in each round), there are multiple valid paths ($N_{\mathrm{paths}}$; up to $2 \times 2 = 4$ paths to Round~3, or $2 \times 2 \times 2 = 8$ paths to Round~4) connecting sensor $i$ to the absolute reference.
-
-For each path $k$, the propagated uncertainty $\sigma_k = \delta(\Delta T^{i}_{\mathrm{ABS},k})$ is computed by adding the independent set-level reproducibility errors in quadrature:
+with path uncertainty obtained by adding the independent set-level repeatability errors in quadrature:
 \begin{equation}
 \sigma_k = \sqrt{ E_{i,\mathrm{B1}}^2 + E_{\mathrm{B1},\mathrm{B2}}^2 + E_{\mathrm{B2},\mathrm{B3}}^2 + E_{\mathrm{B3},\mathrm{ABS}}^2 }.
 \end{equation}
-Using the graph-based \texttt{CalibrationNetwork} algorithm, the final cumulative calibration constant $\langle \Delta T^{i}_{\mathrm{ABS}} \rangle$ and its combined uncertainty $\sigma_{\mathrm{comb},i}$ are determined as the inverse-variance weighted average over all valid paths:
+Because each set promotes two raised sensors per round, multiple paths ($N_{\mathrm{paths}}$; up to 4 paths to Round~3, or 8 paths to Round~4) link sensor $i$ to the top reference. The final offset and combined uncertainty are computed by the \texttt{CalibrationNetwork} graph algorithm as an inverse-variance weighted average over all valid paths:
 \begin{equation}
 \langle \Delta T^{i}_{\mathrm{ABS}} \rangle = \frac{\sum_{k=1}^{N_{\mathrm{paths}}} w_k \, \Delta T^{i}_{\mathrm{ABS},k}}{\sum_{k=1}^{N_{\mathrm{paths}}} w_k},
 \qquad
@@ -252,15 +189,11 @@ Using the graph-based \texttt{CalibrationNetwork} algorithm, the final cumulativ
 \qquad
 w_k = \frac{1}{\sigma_k^2}.
 \end{equation}
-This multi-path inverse-variance weighting minimizes the final calibration uncertainty and automatically down-weights paths involving bridge sensors with higher dispersion.
 
-
-\subsubsection{Hierarchical Central Reference Calibration Method}
+\subsubsection{Central Reference Cross-Calibration Method}
 \label{sec:ref_hierarchy}
 
-For calibration sets that cannot be linked via promoted crown sensors—such as Sets~1 and~2, whose sensors were delivered and installed directly in the detector after Round~1—traceability to the rest of the sensor population is achieved through the two central bath reference sensors (channels 13 and 14, denoted $\mathrm{RefABS}$).
-
-All 12 central reference probes used throughout the campaign were cross-calibrated together in a dedicated reference set (Set~58). Consequently, the temperature offset between any sensor $i$ (in Set~$A$) and any sensor $j$ (in Set~$B$) can be expressed through their respective central bath references as:
+Sets~1 and~2 were delivered for early APA assembly before bridge sensors could be held back for Round~2. To link these sensors to the rest of the FD-HD tree, all 12 central bath reference probes (channels 13 and 14 across the campaign) were calibrated together in a dedicated reference set (Set~58). The offset between a sensor $i$ in Set~$A$ and a sensor $j$ in Set~$B$ through their two central references ($k, l \in \{1, 2\}$) is:
 \begin{equation}
 \Delta T_{i,j}^{(k,l)} 
 = \Delta T_{i,\mathrm{RefABS}_{A,k}} 
@@ -268,51 +201,51 @@ All 12 central reference probes used throughout the campaign were cross-calibrat
 + \Delta T_{\mathrm{RefABS}_{B,l},j}
 = T_{i} - T_{j},
 \end{equation}
-where $k, l \in \{1, 2\}$ index the two central reference probes present in Set~$A$ and Set~$B$, respectively, and $\Delta T_{\mathrm{RefABS}_{A,k},\mathrm{RefABS}_{B,l}}$ is the cross-calibration offset measured in Set~58. Combining the four resulting paths ($2 \times 2$) via inverse-variance weighting provides a robust determination of $\Delta T_{i,j} \pm \delta(\Delta T_{i,j})$.
+where $\Delta T_{\mathrm{RefABS}_{A,k},\mathrm{RefABS}_{B,l}}$ is measured directly in Set~58. Combining the four ($2 \times 2$) paths via inverse-variance weighting provides the linked offset and its uncertainty.
 
 
-\subsection{Results and Discussion}
+\subsection{Calibration Campaign Results}
 \label{sec:results}
 
-Across the 47 processed Round~1 sets of the FD-HD tree (Sets~3--11, 13--48, and 59--60), a total of 527 unique crown sensors were tested (accounting for the fact that Sets~46--48 re-tested 36 rescued sensors from earlier sets). Out of these 527 unique sensors, 501 met all repeatability quality criteria, while only 26 sensors (27 including one mechanically broken sensor in Set~30) were permanently discarded—corresponding to a remarkably low rejection rate of $4.9\%$ ($4.72\%$ when including the 24 sensors of Sets~1 and~2, yielding 525 validated high-precision RTDs for FD-HD).
+The results reported below correspond to the completed $\text{LN}_2$ sets of the FD-HD high-precision campaign: 47 Round~1 tree sets (Sets~3--11, 13--48, and 59--60, plus Sets~1 and~2), 7 Round~2 sets (Sets~49--55), Round~3 Set~57, and the central reference Set~58. Across the 47 Round~1 tree sets, 527 unique crown RTDs were tested (accounting for the 36 rescued sensors re-measured in Sets~46--48). Of these, 501 sensors passed all repeatability cuts, while 26 sensors (27 including one mechanically damaged probe in Set~30) were discarded, giving a rejection rate of $4.9\%$ ($4.7\%$ when including the 24 validated sensors of Sets~1 and~2, for a total of 525 validated FD-HD sensors).
 
-Figure~\ref{fig:sigmas} illustrates the sensor-by-sensor repeatability standard deviation ($\sigma_{\mathrm{rep}}$) for a representative group of Round~1 sets (Sets~25--31) after excluding discarded sensors and zero-offset reference channels. Nearly all validated sensors exhibit repeatability values well below $2~\text{mK}$.
+Figure~\ref{fig:sigmas} shows the sensor-by-sensor repeatability $\sigma_{\mathrm{rep}}$ for a representative group of Round~1 sets (Sets~25--31), where almost all accepted sensors stay well below $2~\text{mK}$.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.5\linewidth]{figures/sigmas.png}
-    \caption{Repeatability standard deviations ($\sigma_{\mathrm{rep}}$) of temperature offsets for validated sensors in Sets~25--31, excluding reference and discarded channels.}
+    \includegraphics[width=0.55\linewidth]{figures/sigmas.png}
+    \caption{Repeatability standard deviations ($\sigma_{\mathrm{rep}}$) for validated sensors in Sets~25--31, excluding reference and discarded channels.}
     \label{fig:sigmas}
 \end{figure}
 
-Figure~\ref{fig:hist} presents the global distributions of the repeatability standard deviation $\sigma_{\mathrm{rep}}$ across the first three calibration rounds of the FD-HD tree for all validated sensors (omitting the single zero-offset reference entry per set):
+Figure~\ref{fig:hist} shows the $\sigma_{\mathrm{rep}}$ distributions across the three measured rounds of the FD-HD tree for all validated sensors (excluding the zero-offset reference entry per set):
 \begin{itemize}
-    \item \textbf{Round~1 (47 sets, $n = 454$ non-reference entries $\equiv 501$ validated sensors):} Mean repeatability $\mu = 0.94~\text{mK}$ with a standard deviation of $\sigma = 0.67~\text{mK}$.
-    \item \textbf{Round~2 (Sets~49--55, $n = 77$ non-reference entries):} Mean repeatability $\mu = 0.75~\text{mK}$ with $\sigma = 0.39~\text{mK}$, reflecting the higher stability of the promoted bridge sensors.
-    \item \textbf{Round~3 (Set~57, $n = 11$ non-reference entries):} Mean repeatability $\mu = 1.31~\text{mK}$ with $\sigma = 0.43~\text{mK}$.
+    \item \textbf{Round~1 (47 sets, $n = 454$ non-reference entries, 501 validated sensors):} Mean repeatability $\mu = 0.94~\text{mK}$ and standard deviation $\sigma = 0.67~\text{mK}$.
+    \item \textbf{Round~2 (Sets~49--55, $n = 77$ non-reference entries):} Mean repeatability $\mu = 0.75~\text{mK}$ and $\sigma = 0.39~\text{mK}$, reflecting the good stability of the selected bridge sensors.
+    \item \textbf{Round~3 (Set~57, $n = 11$ non-reference entries):} Mean repeatability $\mu = 1.31~\text{mK}$ and $\sigma = 0.43~\text{mK}$.
 \end{itemize}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.5\linewidth]{figures/histograma3rondas.png}
-    \caption{Distributions of the calibration constant repeatability ($\sigma_{\mathrm{rep}}$) for validated sensors across Round~1 (blue), Round~2 (yellow), and Round~3 (green).}
+    \includegraphics[width=0.55\linewidth]{figures/histograma3rondas.png}
+    \caption{Distributions of the repeatability standard deviation ($\sigma_{\mathrm{rep}}$) for validated sensors in Round~1 (blue), Round~2 (yellow), and Round~3 (green).}
     \label{fig:hist}
 \end{figure}
 
-For comparison, Figures~\ref{fig:histdisc} and~\ref{fig:histdiscard} show the corresponding $\sigma_{\mathrm{rep}}$ distributions when the 26 discarded sensors are included prior to quality filtering ($n = 516$ non-reference entries in Round~1). Including these unstable channels introduces a tail extending above $5~\text{mK}$, shifting the Round~1 mean from $\mu = 0.94~\text{mK}$ ($\sigma = 0.67~\text{mK}$) to $\mu = 1.24~\text{mK}$ ($\sigma = 1.41~\text{mK}$). The rescue procedure implemented in Sets~46--48 proved highly effective in recovering sensors whose initial dispersion was caused by temporary connector or bath anomalies rather than intrinsic sensor defects.
+For comparison, Figures~\ref{fig:histdisc} and~\ref{fig:histdiscard} show the same distributions before removing the 26 discarded sensors in Round~1 ($n = 516$ non-reference entries). Including unstable channels adds a tail above $5~\text{mK}$ and shifts the Round~1 mean from $0.94~\text{mK}$ to $1.24~\text{mK}$ ($\sigma = 1.41~\text{mK}$). Re-testing preliminarily flagged probes in the rescue sets (Sets~46--48) allowed us to separate temporary contact or bath disturbances from genuinely noisy sensors.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.5\linewidth]{figures/histdisc.png}
-    \caption{Overlay of $\sigma_{\mathrm{rep}}$ distributions across rounds including discarded sensors, illustrating the high-sigma tail removed by the quality control cuts.}
+    \includegraphics[width=0.55\linewidth]{figures/histdisc.png}
+    \caption{Overlay of $\sigma_{\mathrm{rep}}$ distributions across rounds when discarded sensors are included before quality cuts.}
     \label{fig:histdisc}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.5\linewidth]{figures/histogramacondescartados.png}
-    \caption{Round-by-round breakdown of the $\sigma_{\mathrm{rep}}$ distributions including discarded sensors in Round~1 ($\mu = 1.24~\text{mK}$, $\sigma = 1.41~\text{mK}$, $n = 516$).}
+    \includegraphics[width=0.55\linewidth]{figures/histogramacondescartados.png}
+    \caption{Round-by-round $\sigma_{\mathrm{rep}}$ distributions including discarded sensors in Round~1 ($\mu = 1.24~\text{mK}$, $\sigma = 1.41~\text{mK}$, $n = 516$).}
     \label{fig:histdiscard}
 \end{figure}
 
-When propagated through the multi-round calibration network using inverse-variance weighting over all available bridge paths, the resulting cumulative calibration constants achieve global uncertainties well below $1~\text{mK}$ (typically $0.2\text{--}0.5~\text{mK}$ for Round~1 sensors connected via 3 to 4 bridge paths). These results comfortably surpass the DUNE Far Detector thermometry specification ($<2\text{--}5~\text{mK}$), demonstrating the robustness and scalability of the multi-round calibration tree methodology.
+When combined across rounds through the multi-path inverse-variance weighting, the cumulative calibration uncertainties remain below $1~\text{mK}$ (typically $0.2\text{--}0.5~\text{mK}$ for Round~1 sensors linked up to Round~3 Set~57), well within the $2\text{--}5~\text{mK}$ DUNE Far Detector requirement.

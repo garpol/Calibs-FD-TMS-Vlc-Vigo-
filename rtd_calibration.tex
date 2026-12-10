@@ -223,4 +223,17 @@ To evaluate the impact of quality control and the rescue protocol without double
     \label{fig:hist}
 \end{figure}
 
-When propagated through the multi-round calibration network up to Round~3 Set~57 using multi-path inverse-variance weighting, the resulting cumulative uncertainties for the 376 linked sensors in the completed main branch have a median of $0.25~\text{mK}$ (95th percentile of $0.38~\text{mK}$), well within the $2\text{--}5~\text{mK}$ DUNE Far Detector requirement.
+When propagated through the multi-round calibration network up to Round~3 Set~57 using multi-path inverse-variance weighting, the resulting cumulative uncertainties for the 376 validated linked sensors in the completed main branch have a median of $0.25~\text{mK}$ (95th percentile $0.37~\text{mK}$, maximum $0.49~\text{mK}$), well within the $2\text{--}5~\text{mK}$ DUNE Far Detector requirement.
+
+In addition to the FD-HD high-precision tree, two complementary $\text{LN}_2$ measurement blocks have been completed (Figure~\ref{fig:frame_ref58}):
+\begin{itemize}
+    \item \textbf{Standard APA frame RTDs (\texttt{FRAME\_SET1}--\texttt{15}):} All 156 standard frame sensors for the APA production kits have been tested in $\text{LN}_2$ across 15 Round~1 sets. The first three early batches (\texttt{FRAME\_SET1}--\texttt{3}, covering 12 sensors) were acquired as single-run validation tests, whereas \texttt{FRAME\_SET4}--\texttt{15} (12 sets covering the remaining 144 crown sensors, with dedicated standard reference sensors \texttt{STS~1001}--\texttt{1012} on channels 13 and 14) were measured with three to four independent $\text{LN}_2$ runs per set. Across the $n = 132$ non-reference crown pairs in \texttt{FRAME\_SET4}--\texttt{15} (Figure~\ref{fig:frame_ref58}a), the run-to-run repeatability has a mean of $\mu = 1.50~\text{mK}$ (median $1.14~\text{mK}$, standard deviation $\sigma = 1.34~\text{mK}$, 95th percentile $4.59~\text{mK}$, maximum $6.15~\text{mK}$), with $96.2\%$ of the sensors below $5.0~\text{mK}$.
+    \item \textbf{Central bath reference probes (Set~58):} The 12 reference probes rotated in channels 13 and 14 throughout the FD-HD campaign were cross-calibrated together in the 12 crown slots across four valid $\text{LN}_2$ runs (with auxiliary sensors \texttt{1003} and \texttt{1004} in the central positions). As shown in Figure~\ref{fig:frame_ref58}b, the run-to-run repeatability of the 11 probes relative to master probe \texttt{48176} averages $1.08~\text{mK}$ (median $0.96~\text{mK}$, range $0.28\text{--}2.41~\text{mK}$; mean $0.77~\text{mK}$ between adjacent crown slots), confirming that the central reference pool maintains $\sim 1~\text{mK}$ reproducibility even after tens of cumulative $\text{LN}_2$ immersion cycles.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.98\linewidth]{figures/frame_and_ref58_results.pdf}
+    \caption{\textbf{(a)} Run-to-run offset repeatability ($\sigma_{\mathrm{rep}}$) distribution for the standard APA frame RTDs across the 12 multi-run sets (\texttt{FRAME\_SET4}--\texttt{15}, $n = 132$ crown pairs). \textbf{(b)} Centered run-by-run offset residuals and $\pm 1\sigma_{\mathrm{rep}}$ bars for the central bath reference probes relative to probe \texttt{48176} across the four valid $\text{LN}_2$ runs of Set~58.}
+    \label{fig:frame_ref58}
+\end{figure}

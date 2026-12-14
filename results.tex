@@ -5,14 +5,14 @@ So far, 552 different high-precision sensors have been measured in 49 sets of th
 
 Fig.~\ref{fig:hist}a shows the distribution of $\sigma_{\mathrm{rep}}$ of the accepted sensors in each round. In the first round (47 sets, 454 sensor entries, which correspond to 501 different sensors because the bridge sensor of each set is not counted) the mean is $0.94\mK$ with a standard deviation of $0.67\mK$. In the second round (seven sets, 77 entries) it is $0.76\mK$ ($0.41\mK$), and in the third round (one set, 11 entries) it is $1.31\mK$ ($0.43\mK$). Bridge sensors are selected for their stability, which is one reason why the second round is not worse than the first. Fig.~\ref{fig:hist}b shows the effect of the cuts: before the cuts and the re-test of rejected sensors, the mean is $1.18\mK$ and the distribution has a tail up to $25\mK$; after them, it is $0.94\mK$ and the tail is gone.
 
-\begin{figure*}[t]
+\begin{figure*}[!tbp]
     \centering
     \includegraphics[width=0.96\textwidth]{figures/offset_repeatability_set_37.pdf}
     \caption{Example of the offsets between sensors in the four runs of one calibration set (20--40~minute window). Each panel compares one crown sensor (S$n$) with its closest bridge sensor (B1 or B2), and the colors are the four runs. The run-to-run repeatability $\sigma_{\mathrm{rep}}$ is written in each panel. The two sensors in red were excluded from this set.}
     \label{fig:rep37}
 \end{figure*}
 
-\begin{figure*}[t]
+\begin{figure*}[!tbp]
     \centering
     \includegraphics[width=0.96\textwidth]{figures/repeatability_histograms_rounds.pdf}
     \caption{\textbf{(a)} Distribution of $\sigma_{\mathrm{rep}}$ of the accepted sensors in each round of the calibration tree (normalized to unit area). \textbf{(b)} First-round sensors, each counted once: before the cuts and the re-test of rejected sensors, and after them. Values above $5.5\mK$ are in the last bin.}
@@ -28,14 +28,14 @@ For adjacent sensors ($d=1$) the mean $\sigma_{\mathrm{intra}}$ is $0.28$--$0.33
 
 The same trend appears in the repeatability between runs. Fig.~\ref{fig:dist} shows $\sigma_{\mathrm{rep},ij}$ as a function of $d$ for 2976 pairs of accepted sensors in 55 sets. It grows from $0.83\pm0.03\mK$ at $d=1$ to $1.33\pm0.04\mK$ at $d=6$ (mean and standard error). This is the reason to refer each sensor to the nearest bridge sensor (Section~\ref{sec:method}). The shape of these curves, and their dependence on the position of the cold side of the crown, can be compared with simulations (Section~\ref{sec:simulations}).
 
-\begin{figure*}[t]
+\begin{figure*}[!tbp]
     \centering
     \includegraphics[width=0.92\textwidth]{figures/crown_intrarun_v_profile.pdf}
     \caption{Short-term fluctuation $\sigma_{\mathrm{intra}}$ of the temperature difference between crown sensors in the four valid runs of one set. \textbf{(a)} One crown sensor (S11) is the reference and the other sensors are placed according to their angular step $k$ ($30^\circ$ per step). \textbf{(b)} Mean over the 12 possible references as a function of the circular distance $d$, with the standard error.}
     \label{fig:vprofile}
 \end{figure*}
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=\columnwidth]{figures/distance_error_crown.pdf}
     \caption{Run-to-run repeatability $\sigma_{\mathrm{rep},ij}$ as a function of the circular distance $d$ along the crown. Points are the mean with its standard error over 2976 pairs of accepted sensors in 55 sets, and the dashed line is the median.}
@@ -53,13 +53,14 @@ Subtracting the measured calibration constant $C_i$ ($T_i^{\mathrm{cal}} = T_i^{
 
 After calibration, the residual uncertainty is governed by the precision with which $C_i$ is determined across the tree. The formal propagated uncertainty (Eq.~\ref{eq:weighted}) has a median of $0.9\mK$, a 95th percentile of $1.4\mK$ and a maximum of $2.3\mK$, well below the $5\mK$ requirement. As a direct experimental check of post-calibration accuracy across independent rounds, Fig.~\ref{fig:constants}b compares the pairwise offset $C_{\mathrm{B1,B2}}$ of all 42 promoted bridge pairs measured in the first round and re-measured in the second round. The inter-round residual has a median magnitude of $1.80\mK$ and an overall r.m.s. of $6.59\mK$: the 30 same-year pairs give an r.m.s. of $2.4\mK$, while one bridge pair re-measured after a three-year interval shows a $-37.0\mK$ shift (whose origin is under review). Comparing the multiple paths reaching the absolute reference across all 375 sensors (each with two or four paths) yields a median path range (maximum minus minimum) of $4.8\mK$ ($85.1\%$ below $10\mK$).
 
-\begin{figure*}[t]
+\begin{figure*}[!tbp]
     \centering
     \includegraphics[width=0.92\textwidth]{figures/calibration_constants_and_closure.pdf}
     \caption{\textbf{(a)} Before calibration: distribution of intrinsic factory offsets ($T_i^{\mathrm{raw}} - \langle T^{\mathrm{raw}} \rangle$) for 375 high-precision RTDs at $77.4~\mathrm{K}$, which are removed by subtracting $C_i$. \textbf{(b)} After calibration: inter-round reproducibility residual ($C_{\mathrm{B1,B2}}^{(\mathrm{R2})} - C_{\mathrm{B1,B2}}^{(\mathrm{R1})}$) across all 42 promoted bridge pairs compared against the $\pm 5\mK$ DUNE requirement (shaded band), separating same-year pairs from pairs re-measured after 1--3 years (one outlier at $-37.0\mK$ is indicated at the bottom).}
     \label{fig:constants}
 \end{figure*}
 
+\FloatBarrier
 \subsection{Standard sensors and reference probes}
 \label{sec:other}
 
@@ -67,7 +68,7 @@ The 156 standard sensors of the APA frames were measured in 15 first-round sets.
 
 The reference sensors that sit at the center of the sets are used for many baths. To link them with each other, the 12 probes of the pool were measured together in the crown in four valid runs. Taking one of them as reference, the repeatability of the other 11 has a mean of $1.08\mK$ and a median of $0.96\mK$, with a range of $0.3$--$2.4\mK$ (Fig.~\ref{fig:frame_ref58}b). Between neighboring positions it is $0.77\mK$ on average.
 
-\begin{figure*}[t]
+\begin{figure*}[!tbp]
     \centering
     \includegraphics[width=0.96\textwidth]{figures/frame_and_ref58_results.pdf}
     \caption{\textbf{(a)} Run-to-run repeatability of the standard APA frame sensors in the sets with several runs ($n=132$). \textbf{(b)} Offsets of the 12 reference probes relative to one of them in each run, with respect to their mean, and the run-to-run repeatability ($\pm1\sigma_{\mathrm{rep}}$).}

@@ -3,7 +3,7 @@
 
 The idea of the calibration is to put all sensors in the same thermal conditions and to compare their readings. Sensors are immersed in a bath of liquid nitrogen ($\LNtwo$), which stays at an almost constant temperature of about 77~K, close to the 87~K of liquid argon. The setup is designed to keep the bath as uniform and quiet as possible~\cite{Molina2022ProtoDUNETMS,Antonova2026Millikelvin}. All sensors are at the same height, to avoid hydrostatic temperature differences, and they are placed in a circular crown inside an aluminum capsule, so that the cylindrical symmetry can be used (Fig.~\ref{fig:capsule}). Each calibration \emph{set} has 12 sensors on the crown (S1--S12, separated by $30^\circ$) and two reference sensors at the center (Ref.~1 and 2), all read at the same time.
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.98\columnwidth]{figures/capsula.png}
     \caption{Calibration setup. \textbf{Left:} the four concentric volumes. \textbf{Center:} one central reference sensor and two crown sensors. \textbf{Right:} complete holder with the 12 crown sensors and the 2 central reference sensors.}
@@ -31,7 +31,7 @@ A set is measured in four independent \emph{runs}, one after the other, usually 
 \end{enumerate}
 Fig.~\ref{fig:temp} shows the cooling and a 40-minute measurement. The readings of all 14 channels are stored together with the logbook of the run, which gives the sensor connected to each channel.
 
-\begin{figure}[t]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=\columnwidth]{figures/run_cooldown_and_plateau.pdf}
     \caption{\textbf{(a)} Temperature of the 14 channels during the slow pre-cooling and the immersion in $\LNtwo$. \textbf{(b)} Uncalibrated readings during a 40-minute run, with the 12 crown sensors (S1--S12), the two central references and the analysis window from minute 20 to 40. The crown sensors differ by about $100\mK$ before calibration.}
@@ -55,7 +55,7 @@ and $\sigma_{\mathrm{intra},ij}$ the fluctuation of this difference around its m
 \end{equation}
 The offset $\Delta T_{ij}$ includes the difference between the two sensors and is what the calibration has to determine. The value $\sigma_{\mathrm{intra},ij}$ measures the stability of the bath and the readout during one run (Fig.~\ref{fig:run_diagnostics}).
 
-\begin{figure*}[t]
+\begin{figure*}[!tbp]
     \centering
     \includegraphics[width=0.92\textwidth]{figures/run_offsets_and_rms_set59.pdf}
     \caption{Diagnostics of one 40-minute run, for the crown sensors S2--S12 with respect to S1. \textbf{(a)} Temperature differences over the full run. \textbf{(b)} Differences in the analysis window after subtracting their mean. \textbf{(c)} Standard deviation of the differences in one-minute bins.}
@@ -84,7 +84,7 @@ where each term is measured in the set that contains both sensors, and the path 
 \end{equation}
 The paths share some measurements, so $\sigma_{C_i}$ underestimates the true uncertainty. For this reason we also use the agreement between the paths as a direct test of the method (Section~\ref{sec:constants}). The sensors of the first sets, which were delivered early for the APA production, were linked in a different way: the twelve reference sensors were all measured together in one set, so that their offsets are known and they can connect any two sets.
 
-\begin{figure*}[t]
+\begin{figure*}[!tbp]
     \centering
     \includegraphics[width=0.96\textwidth]{figures/fd_hd_calibration_tree.pdf}
     \caption{Calibration tree of the high-precision RTDs of FD-HD. Boxes with a solid line are calibrated in $\LNtwo$; boxes with a dashed line are planned. Two bridge sensors of each set go to the next round. The left branch has 36 first-round sets, linked to a common reference through three rounds.}

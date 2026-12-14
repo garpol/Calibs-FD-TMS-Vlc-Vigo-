@@ -1,35 +1,10 @@
-\subsection{APA Sensor Kits}
-\label{sec:fab_apas}
+After calibration, the sensors are assembled at IFIC into kits for the APAs of FD-HD. Each kit has four RTDs, soldered in a four-wire layout on small printed circuit boards with a window around the sensor. The cables of each kit have connectors for the sensor boards at one end and for the APA interface at the other end. There are four kit types, depending on the position of the APA in the cryostat (upper or lower) and on its sensor configuration (two high-precision and two standard sensors, or four high-precision sensors). The upper kits also carry cables that pass through the signals of the lower APA. Fig.~\ref{fig:apa_kits} shows the elements of the kits. Before delivery, each kit is checked electrically and visually, and the identification of each calibrated sensor is stored together with its APA position. In total, 156 kits are foreseen: the 150 APAs of one module and six spare kits. By September 2026, 121 kits (484 sensors) had been delivered to the APA production sites.
 
-Once calibrated in $\text{LN}_2$, the FD-HD APA sensors are assembled at IFIC into 156 temperature kits (150 installed APAs plus 6 spares), grouped into four configurations according to the APA vertical position in the cryostat (Upper or Lower) and its sensor layout (Type~A or Type~B), as shown in Figure~\ref{fig:apa_kits}:
-\begin{itemize}
-    \item \textbf{Sensor carriers and mechanical brackets:} Type-B kits (\texttt{Upper-B} and \texttt{Lower-B}, 78 kits in total) contain four high-precision Lakeshore PT-103 RTDs, whereas Type-A kits (\texttt{Upper-A} and \texttt{Lower-A}, 78 kits in total) combine two high-precision PT-103 RTDs with two standard frame RTDs. Each sensor is soldered in a four-wire layout onto a custom copper/FR4 PCB carrier fitted with a 4-pin \texttt{IDC-4} male connector and an open window around the sensing element to ensure direct thermal contact with the liquid argon. High-precision carriers are mounted on G10/FR4 support brackets that project the probe into the LAr bulk away from the steel APA frame, while standard frame carriers attach directly to the frame.
-    \item \textbf{Cryogenic cabling and passthroughs:} Each kit includes two four-wire cryogenic cable bundles (two sensors per bundle), with \texttt{IDC-4} female connectors at the sensor ends and 12-pin Hirose connectors at the APA interface, cut to specific lengths ($0.98\text{--}6.65~\text{m}$) matching the assigned vertical measurement levels. Upper APA kits (\texttt{Upper-A} and \texttt{Upper-B}) also include two four-wire passthrough cable bundles (\texttt{PT-cables}) that route the signals from the Lower APA installed underneath up to the top cryostat flange.
-    \item \textbf{Quality control, traceability, and delivery:} Before packing, every assembled carrier and cable bundle undergoes four-wire electrical continuity and pinout checks, visual inspection, and registration in the DUNE Hardware Database (HWDB) linking each calibrated RTD serial number to its final APA slot. Production has been ongoing at IFIC since 2022, with 121 of the 156 kits (484 sensors, $78\%$ of total APA production) already assembled, verified, and delivered to the APA integration factories in Daresbury (UK) and Chicago (USA).
-\end{itemize}
+Sensors for the rest of the detector (inlets, gas arrays, pumps, purity monitors and walls) use the same four-wire sensor termination, and cables with a DSUB connector at the warm end. Their mechanical supports are still being designed.
 
-\begin{figure}[H]
+\begin{figure}[t]
     \centering
-    \begin{subfigure}[b]{0.49\linewidth}
-        \centering
-        \includegraphics[width=\linewidth]{figures/apa_kit_upper_a.jpg}
-        \caption{Components of an \texttt{Upper-A} kit.}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}[b]{0.49\linewidth}
-        \centering
-        \includegraphics[width=\linewidth]{figures/apa_kits_four_types.jpg}
-        \caption{The four APA kit configurations.}
-    \end{subfigure}
-    \caption{Hardware components manufactured at IFIC for the FD-HD APA temperature monitoring kits: \textbf{(a)} labeled elements of an \texttt{Upper-A} kit (two high-precision RTDs with G10/FR4 brackets, two standard frame RTDs, two four-wire RTD cable bundles, and two passthrough cable bundles); \textbf{(b)} comparison of the four kit types (\texttt{Upper-A}, \texttt{Upper-B}, \texttt{Lower-A}, and \texttt{Lower-B}).}
+    \includegraphics[width=\columnwidth]{figures/apa_kit_upper_a.jpg}
+    \caption{Elements of one APA kit (upper, with two high-precision and two standard sensors): RTD cables, passthrough cables, sensor boards with high-precision and standard RTDs, mounting structures, and spare material.}
     \label{fig:apa_kits}
 \end{figure}
-
-\subsection{Non-APA Subsystem Assemblies}
-\label{sec:fab_other}
-
-For the remaining RTD subsystems in FD-HD and FD-VD (216 RTDs per module: 66 high-precision and 150 standard sensors; Table~\ref{tab:rtd_distribution}), cable assemblies use the same four-wire \texttt{IDC-4} sensor-end termination as the APA kits, while the warm end terminates in \texttt{DSUB-25} (or \texttt{DSUB-9}) feedthrough connectors routed through the cryostat ports. Their mechanical supports follow the designs validated in ProtoDUNE-HD:
-\begin{itemize}
-    \item \textbf{LAr inlets:} 16 high-precision RTDs per module (including compact PT-111 probes) positioned inside the liquid argon return pipes to measure the incoming flow temperature directly prior to mixing with the bulk LAr.
-    \item \textbf{Gas ullage arrays, pumps, purity monitors, and walls:} Vertical support boards for the nine 18-sensor gas-phase arrays per module (4 high-precision RTDs near the liquid--gas interface and 14 standard RTDs above), perforated stainless-steel protective capsules for the recirculation pump sensors (6 high-precision RTDs per module), clamp mounts for the purity monitors (8 high-precision RTDs per module), and corner attachments on the cryostat membrane for the 24 standard wall sensors.
-\end{itemize}

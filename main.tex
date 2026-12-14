@@ -1,21 +1,15 @@
-\documentclass[preprint,11pt]{elsarticle}
+\documentclass[final,5p,times,twocolumn]{elsarticle}
 
 \usepackage{graphicx}
 \usepackage{amssymb}
 \usepackage{subcaption}
-\usepackage{float}
-\usepackage{booktabs}
 \usepackage{url}
-\usepackage{lineno}
+\usepackage{booktabs}
+\usepackage{float}
 \usepackage{newtxtext,newtxmath,amsmath,fixme}
 
-\usepackage{tikz}
-\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
-
-\tikzstyle{startstop} = [rectangle, rounded corners, minimum width=2.5cm, minimum height=1cm,text centered, draw=black, fill=gray!20]
-\tikzstyle{process} = [rectangle, minimum width=2.5cm, minimum height=1cm, text centered, draw=black, fill=blue!10]
-\tikzstyle{decision} = [diamond, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=yellow!20]
-\tikzstyle{arrow} = [thick,->,>=stealth]
+\newcommand{\mK}{\,\mathrm{mK}}
+\newcommand{\LNtwo}{\mathrm{LN}_2}
 
 \journal{Nuclear Instruments and Methods A}
 
@@ -23,99 +17,105 @@
 
 \begin{frontmatter}
 
-\title{Design, calibration and thermal modeling of the DUNE Far Detector Temperature Monitoring System}
+\title{Production-scale calibration of platinum RTDs at the millikelvin level for the DUNE Far Detector temperature monitoring system}
 
+% TODO: confirm the author list and the order with A. Cervera.
+% Names below come from the group papers and the CALCI talk; the Vigo co-authors still have to be added.
+\author[ific]{V.~Garc\'ia}
 \author[ific]{J.~\'Alvarez}
 \author[ific]{S.~Ben\'itez}
 \author[ific]{J.~Cap\'o}
 \author[ific]{A.~Cervera}
-\author[ific]{V.~Garc\'ia}
-\author[ific]{J.~Soto}
+\author[cern]{X.~Pons}
+\author[ific]{J.~Soto-Ot\'on\fnref{fn1}}
 \author[ific]{S.~Teruel}
+\author[ific]{H.~Villena}
 \author[ific]{N.~Yahlali}
-% TODO: add Universidade de Vigo co-authors (to be agreed with the Vigo group)
-\author[uvigo]{(Vigo co-authors)}
+\author[uvigo]{A.~Bell\'on Bra\~nas}
+% \author[uvigo]{(other Vigo co-authors)}
 
 \affiliation[ific]{
     organization={Instituto de F\'isica Corpuscular (IFIC), CSIC--Universitat de Val\`encia},
     city={Valencia},
     country={Spain}
 }
-
+\affiliation[cern]{
+    organization={CERN},
+    city={Geneva},
+    country={Switzerland}
+}
 \affiliation[uvigo]{
     organization={Universidade de Vigo},
     city={Vigo},
     country={Spain}
 }
+\fntext[fn1]{Now at Nikhef National Institute of Subatomic Physics, Netherlands.}
 
 \date{\today}
 
 \begin{abstract}
-Precise temperature monitoring at the millikelvin level is required for the operation of large Liquid Argon Time Projection Chambers (LArTPCs), such as the Far Detector modules of the Deep Underground Neutrino Experiment (DUNE). Measuring small temperature gradients in the liquid argon bulk is necessary to track the electron drift velocity and to validate Computational Fluid Dynamics (CFD) simulations of the cryogen recirculation system. Building on the methodology developed for ProtoDUNE, this work presents the design and mass calibration campaign of the DUNE Far Detector Temperature Monitoring System (TMS), together with three-dimensional thermal simulations of the cryogenic calibration setup. We describe the four-wire multiplexed readout system, the nested calibration container used in liquid nitrogen ($\text{LN}_2$), and the multi-round calibration tree method applied to calibrate hundreds of Resistance Temperature Detectors (RTDs). Results from the completed FD-HD calibration sets show run-to-run repeatability standard deviations below $1~\text{mK}$ and a sensor acceptance rate above $95\%$, meeting the DUNE thermometry requirements.
+The Far Detector modules of the Deep Underground Neutrino Experiment (DUNE) will use hundreds of platinum Resistance Temperature Detectors (RTDs) to follow the temperature of the liquid argon. Differences of about $20\mK$ are expected inside the liquid, so any two sensors must agree to a few millikelvin. Sensors from the manufacturer differ from each other by hundreds of millikelvin, and they have to be calibrated against each other before installation. We describe a cross-calibration in a liquid-nitrogen bath. Twelve sensors are measured at the same time in a circular crown, together with two reference sensors, and every set is repeated in four independent runs. Sets are linked in a tree of several rounds, so that all sensors are referred to a single absolute reference. In total, 552 high-precision sensors have been measured and 525 passed the quality cuts. The run-to-run repeatability is $0.93\mK$ on average in the first round. For the sensors already linked to the absolute reference through three rounds, the independent paths agree with a median spread of $4\mK$. We also study how temperature differences inside the bath depend on the distance between sensors, which gives a test for thermal simulations of the calibration setup.
 \end{abstract}
 
 \begin{keyword}
-Cryogenic thermometry \sep Liquid Argon Time Projection Chamber (LArTPC) \sep DUNE \sep Resistance Temperature Detectors (RTD) \sep Sensor calibration \sep Thermal simulations
+Cryogenic thermometry \sep Resistance Temperature Detectors (RTD) \sep Sensor calibration \sep Liquid argon \sep DUNE
 \end{keyword}
 
 \end{frontmatter}
 
-\tableofcontents
-
-\linenumbers
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ==========================================
 \section{Introduction}
 \label{sec:intro}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
+% ==========================================
 \input{introduction.tex}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{The DUNE Far Detector Modules}
-\label{sec:fd-hd}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\input{dune.tex}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Temperature Monitoring System (TMS) Design}
+% ==========================================
+\section{RTD system of the Far Detector}
 \label{sec:design}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
+% ==========================================
 \input{tms_design.tex}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{RTD Calibration}
-\label{sec:calib}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
+% ==========================================
+\section{Calibration setup and procedure}
+\label{sec:setup}
+% ==========================================
 \input{rtd_calibration.tex}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Thermal Simulations of the Calibration Setup}
-\label{sec:simulations}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ==========================================
+\section{Results}
+\label{sec:results}
+% ==========================================
+\input{results.tex}
 
+% ==========================================
+\section{Thermal simulations of the calibration setup}
+\label{sec:simulations}
+% ==========================================
 \input{thermal_simulations.tex}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{TMS Fabrication}
+% ==========================================
+\section{Production of the sensor kits}
 \label{sec:fab}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
+% ==========================================
 \input{tms_fabrication.tex}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ==========================================
 \section{Conclusions}
 \label{sec:conc}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
+% ==========================================
 \input{conclusions.tex}
 
 % ==========================================
-% References
+\section*{Declaration of competing interest}
 % ==========================================
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+% ==========================================
+\section*{Acknowledgments}
+% ==========================================
+% TODO: same text as the FBG paper; confirm with A. Cervera and add the funding of the Vigo group.
+This work was supported by the Spanish \textit{Ministerio de Ciencia, Innovaci\'on y Universidades} (MICIU), the \textit{Agencia Estatal de Investigaci\'on} (AEI) under grant agreement No.~PID2023-147949NB-C52 / 10.13039/501100011033, and co-funded by the European Union (FEDER). Additionally, the authors acknowledge financial support from the \textit{Ministerio de Ciencia e Innovaci\'on} (MICIN) with funding from the European Union NextGenerationEU (PRTR-C17.I01) and the Generalitat Valenciana under project IFIC-NuCryo, ASFAE/2022/028. J.~Soto-Ot\'on acknowledges support from grant JDC2023-051298-I funded by MICIU/AEI/10.13039/501100011033 and by ESF+.
+
 \bibliographystyle{elsarticle-num}
 \bibliography{references}
 

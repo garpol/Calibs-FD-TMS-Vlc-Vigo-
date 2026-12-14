@@ -1,60 +1,37 @@
-\subsection{Sensor Distribution}
+\subsection{Sensors and distribution in the detector}
 \label{sec:sensor_distribution}
 
-Table~\ref{tab:rtd_distribution} summarizes the distribution of temperature sensors across the ProtoDUNE prototypes at CERN (PD-HD and PD-VD) and the DUNE Far Detector baseline established at the February 2026 RTD Production Readiness Review (FD-HD and FD-VD). In the Far Detector modules, the RTD subsystems are organized as follows:
-\begin{itemize}
-    \item \textbf{Anode Plane Assemblies (APAs, FD-HD only):} Each of the 150 installed APAs carries four sensors in two configurations: 75 Type-B APAs equipped with four high-precision RTDs, and 75 Type-A APAs equipped with two high-precision RTDs and two standard frame RTDs (450 high-precision and 150 standard RTDs installed). Six additional spare APA kits (3 Type-A and 3 Type-B) are also produced, bringing the total APA production to 156 kits (468 high-precision and 156 standard RTDs).
-    \item \textbf{LAr Inlets and Pipes:} 16 high-precision RTDs per Far Detector module installed inside the liquid argon return pipes to monitor the incoming LAr temperature directly.
-    \item \textbf{Gas Arrays (Ullage):} Nine vertical arrays per Far Detector module in the gas phase, each instrumented with 18 sensors (4 high-precision RTDs near the liquid--gas interface and 14 standard RTDs in the upper ullage, totaling 36 high-precision and 126 standard RTDs per module).
-    \item \textbf{Purity Monitors, Pumps, and Cryostat Walls:} Each Far Detector module includes 8 high-precision RTDs on the purity monitors (PrM), 6 high-precision RTDs on the three recirculation pumps (2 sensors per pump), and 24 standard RTDs mounted on two opposite corners of the cryostat membrane wall (12 sensors per corner).
-\end{itemize}
+Two kinds of platinum RTDs are used: high-precision sensors (Lake Shore PT-103 and PT-111), which must be calibrated at the millikelvin level, and standard sensors, for which the requirements are less strict. All sensors are read with four wires. Table~\ref{tab:rtd_distribution} shows how they are distributed in the Far Detector, following the Production Readiness Review of the RTD system (February 2026). In FD-HD, every Anode Plane Assembly (APA) carries four RTDs, in two configurations: two high-precision and two standard sensors, or four high-precision sensors. Outside the APAs, each module has 66 high-precision and 150 standard RTDs.
 
-\begin{table}[H]
+\begin{table*}[t]
     \centering
-    \caption{Distribution of temperature sensors across detector subsystems in the ProtoDUNE prototypes (PD-HD, PD-VD) and DUNE Far Detector modules (FD-HD, FD-VD). For FD-HD and FD-VD, values in parentheses indicate the split between high-precision and standard RTDs $(\text{prec.}/\text{std.})$.}
+    \small
+    \caption{Number of RTDs per subsystem in each Far Detector module (installed sensors). A gas array has 18 sensors, 4 high-precision and 14 standard. The 66 high-precision sensors outside the APAs are the inlets, purity monitors, pumps and four sensors of each gas array; the 150 standard sensors are the other 14 sensors of each gas array and the wall sensors.}
     \label{tab:rtd_distribution}
-    \resizebox{\linewidth}{!}{%
-    \begin{tabular}{lcccccccc}
+    \begin{tabular}{lccccccc}
         \toprule
-        Detector & PrM & Inlets / Pipes & APAs & Gas Arrays (Ullage) & T-Gradients & Pumps & Wall & Total RTDs (prec./std.) \\
+        Module & Purity monitors & Inlets & APAs & Gas arrays & Pumps & Walls & Total \\
         \midrule
-        PD-HD & 6 & $4 + 8^{\text{a}}$ & 16 & 36 & $48 + 24^{\text{b}}$ & 2 & 5 & 149 \\
-        PD-VD & 6 & 0 & 0 & 0 & $54 + 12$ & 0 & 0 & 72 \\
-        \midrule
-        FD-HD & 8 (8/0) & 16 (16/0) & $600^{\text{c}}$ (450/150) & $162^{\text{d}}$ (36/126) & 0 & 6 (6/0) & 24 (0/24) & \textbf{816} (516/300) \\
-        FD-VD & 8 (8/0) & 16 (16/0) & 0 & $162^{\text{d}}$ (36/126) & $0^{\text{e}}$ & 6 (6/0) & 24 (0/24) & \textbf{216} (66/150) \\
+        FD-HD & 8 & 16 & 600 (150 APAs) & 162 (9 arrays) & 6 & 24 & 816 \\
+        FD-VD & 8 & 16 & --- & 162 (9 arrays) & 6 & 24 & 216 \\
         \bottomrule
-    \end{tabular}%
-    }
-    \vspace{4pt}
-    \begin{minipage}{\linewidth}
-        \footnotesize
-        $^{\text{a}}$ 4 sensors at the LAr inlets plus 8 sensors along the return pipes.\\
-        $^{\text{b}}$ 48 RTDs on the static vertical profiler plus 24 RTDs on the dynamic vertical profiler.\\
-        $^{\text{c}}$ Installed across 150 APAs (75 Type-B with 4 precision RTDs and 75 Type-A with 2 precision + 2 standard frame RTDs). Including 6 spare APA kits (156 kits in total), production comprises 468 precision and 156 standard frame RTDs.\\
-        $^{\text{d}}$ Nine gas-phase arrays of 18 RTDs each (4 high-precision and 14 standard RTDs per array).\\
-        $^{\text{e}}$ Vertical temperature gradients in the FD-VD active volume are monitored instead with 1350 FBG optical fiber sensors (15 vertical arrays $\times$ 3 fibers $\times$ 30 FBGs/fiber).
-    \end{minipage}
-\end{table}
+    \end{tabular}
+\end{table*}
 
-\subsection{RTD Readout}
+\subsection{Readout}
 \label{sec:RTD_readout}
 
-A four-wire multiplexed readout system is used to measure all sensors under identical electrical conditions~\cite{Molina2022ProtoDUNETMS,Antonova2026Millikelvin}. Exciting all sensors sequentially with the same current source reduces channel-to-channel systematic differences. The readout chain (Figure~\ref{fig:read}) consists of:
-\begin{itemize}
-    \item \textbf{Current source:} A REF102CU precision source providing a stable $1~\text{mA}$ excitation current (adjustable within $\pm 10~\text{nA}$ and monitored with a Keithley 2001 multimeter).
-    \item \textbf{Multiplexer board:} Three ADG1407BRUZ multiplexers integrated on a custom card, allowing up to 24 four-wire sensors to be routed sequentially to the same ADC input.
-    \item \textbf{DAQ system:} A National Instruments CompactRIO-FPGA controller equipped with an NI-9238 voltage input module, which controls the multiplexer switching and converts measured resistances into temperature via the Callendar--Van Dusen relation.
-\end{itemize}
+The RTDs are read with a multiplexed four-wire system that measures all sensors under the same electrical conditions~\cite{Molina2022ProtoDUNETMS,Antonova2026Millikelvin}. A precision source (REF102) gives a stable excitation current of $1~\mathrm{mA}$. Three ADG1407 multiplexers on a custom board (Fig.~\ref{fig:read}) route up to 24 sensors, one after the other, to the same input of a 24-bit voltage module (NI-9238) in a CompactRIO controller. The controller also drives the multiplexers and converts the measured resistance to temperature with the Callendar--Van Dusen relation~\cite{IEC60751}. One measurement of each channel is taken about every two seconds. Using the same current source and the same converter for all channels removes most of the differences between channels, and the sub-millikelvin resolution of this readout was shown in Ref.~\cite{Molina2022ProtoDUNETMS}. The white noise of a single channel is about $0.2\mK$, as we find in Section~\ref{sec:crown}.
 
-\begin{figure}[H]
+\begin{figure}[t]
     \centering
-    \includegraphics[width=0.5\linewidth]{figures/readout.png}
-    \caption{Current source and 24-channel multiplexing readout card.}
+    \includegraphics[width=0.82\columnwidth]{figures/readout.png}
+    \caption{Excitation current source and 24-channel four-wire multiplexing readout card.}
     \label{fig:read}
 \end{figure}
 
-\subsection{Precision Reference Resistors and Channel Calibration}
+\subsection{Precision reference resistors and channel calibration}
 \label{sec:elec_calib}
 
-To calibrate the detector readout electronics channels in situ without introducing bias from resistor manufacturing tolerances, a batch of 48 precision $20~\Omega$ reference resistors (\texttt{PDHD-HP-13} to \texttt{PDHD-HP-60}, matching the resistance of a Pt100 sensor at $\sim 77~\text{K}$) was first cross-calibrated in air at IFIC using the same single-current four-wire multiplexed readout. The measurements were organized as a two-round tree across five sets (\texttt{RESIST\_SET1}--\texttt{5}): four Round~1 sets of 12 resistors each (four 20-minute runs per set, with two ambient sensors on channels 13 and 14 monitoring room temperature stability), linked in Round~2 (\texttt{RESIST\_SET5}) by promoting three bridge resistors from each Round~1 set ($4 \times 3 = 12$ bridge resistors, providing $3 \times 3 = 9$ chaining paths between sets). Relative to the master reference resistor \texttt{PDHD-HP-13}, the measured equivalent temperature offsets across the 48 resistors span from $-31.70~\text{mK}$ to $+16.07~\text{mK}$ (mean $-5.70~\text{mK}$), with an average propagated uncertainty of $\pm 0.041~\text{mK}$. This confirms that the intrinsic channel-to-channel stability of the readout electronics is more than an order of magnitude smaller than the cryogenic bath repeatability ($\sim 0.8\text{--}0.9~\text{mK}$).
+To calibrate the detector readout channels in situ without introducing bias from resistor manufacturing tolerances, 48 precision resistors of $20~\Omega$ (matching the resistance of a Pt100 sensor near 77~K) were first cross-calibrated in air at IFIC using the laboratory multiplexer. They were measured in four first-round sets of 12 resistors, with four 20-minute runs per set, and linked in a second-round set containing three bridge resistors from each first-round set. Calculated with the multi-path tree method of Section~\ref{sec:method}, the manufacturing offsets across the 48 resistors span from $-32$ to $+16\mK$ in equivalent temperature relative to the first resistor, while the mean propagated uncertainty is $0.04\mK$. This confirms that the intrinsic channel-to-channel repeatability of the electronics is more than an order of magnitude smaller than the cryogenic bath repeatability (Section~\ref{sec:repeatability}). The calibrated resistor sets were subsequently transported to CERN to calibrate the detector readout electronics channels in situ.%
+% TODO (V.G.): check with J. Capo whether the CERN readout calibration and RTD-constants application appears in the upcoming ProtoDUNE-HD paper, and cite if available.

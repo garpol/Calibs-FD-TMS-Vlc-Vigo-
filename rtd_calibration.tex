@@ -1,35 +1,19 @@
 \subsection{Calibration setup}
 \label{sec:exp_setup}
 
-The idea of the calibration is to put all sensors in the same thermal conditions and to compare their readings. Sensors are immersed in a bath of liquid nitrogen ($\LNtwo$), which stays at an almost constant temperature of about 77~K, close to the 87~K of liquid argon. The setup is designed to keep the bath as uniform and quiet as possible~\cite{Molina2022ProtoDUNETMS,Antonova2026Millikelvin}. All sensors are at the same height, to avoid hydrostatic temperature differences, and they are placed in a circular crown inside an aluminum capsule, so that the cylindrical symmetry can be used (Fig.~\ref{fig:capsule}). Each calibration \emph{set} has 12 sensors on the crown (S1--S12, separated by $30^\circ$) and two reference sensors at the center (Ref.~1 and 2), all read at the same time.
+Sensors are cross-calibrated in a liquid-nitrogen ($\LNtwo$) bath at about $77~\mathrm{K}$, close to the $87~\mathrm{K}$ of liquid argon, using the 14-sensor cylindrical setup developed and described in detail in Ref.~\cite{Antonova2026Millikelvin}. All sensors sit at the same height to avoid vertical hydrostatic gradients: 12 sensors form a circular crown (S1--S12, spaced by $30^\circ$) around two central reference probes (Ref.~1 and~2) inside a $7~\mathrm{cm}$-diameter aluminum capsule (Fig.~\ref{fig:capsule}). The capsule is nested inside a double-walled PLA cylinder, a $2~\mathrm{L}$ PTFE vessel, and an outer polystyrene box, which act as four concentric barriers against natural convection. Cables exit through the top cover to the readout of Section~\ref{sec:RTD_readout}.
 
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.98\columnwidth]{figures/capsula.png}
-    \caption{Calibration setup. \textbf{Left:} the four concentric volumes. \textbf{Center:} one central reference sensor and two crown sensors. \textbf{Right:} complete holder with the 12 crown sensors and the 2 central reference sensors.}
+    \caption{Calibration setup (left and right panels from Ref.~\cite{Antonova2026Millikelvin}). \textbf{Left:} the four concentric volumes. \textbf{Center:} one central reference sensor and two crown sensors. \textbf{Right:} complete holder with the 12 crown sensors and the 2 central reference sensors.}
     \label{fig:capsule}
 \end{figure}
-
-The same cylindrical shape is repeated in several nested containers, which work as thermal barriers against natural convection around the sensors. From outside to inside (Fig.~\ref{fig:capsule}):
-\begin{itemize}
-    \item a polystyrene box ($55\times35\times30~\mathrm{cm}^3$, walls of $4.5~\mathrm{cm}$) with polystyrene blocks that have a cylindrical cavity ($12.5~\mathrm{cm}$ in diameter, $25~\mathrm{cm}$ high);
-    \item a PTFE vessel of the same size ($2~\mathrm{mm}$ wall, about 2~L), placed tightly in the cavity;
-    \item a 3D-printed double-walled PLA cylinder that divides the vessel in two concentric volumes;
-    \item an aluminum capsule ($7~\mathrm{cm}$ in diameter, $14~\mathrm{cm}$ high, $1~\mathrm{mm}$ wall) with the sensor holder inside, which homogenizes the temperature around the sensors.
-\end{itemize}
-The cables go out through the top cover. The sensors are read with the system of Section~\ref{sec:RTD_readout}.
 
 \subsection{Calibration procedure}
 \label{sec:exp_procedure}
 
-A set is measured in four independent \emph{runs}, one after the other, usually on the same day to keep the ambient atmospheric pressure---and therefore the $\LNtwo$ boiling temperature~\cite{Lemmon2025NIST}---similar. A run is rejected and repeated if there is an instability or a readout problem. The two central references are changed every few sets, taken from a pool of 12 reference sensors, to limit their wear. Each run has the following steps:
-\begin{enumerate}
-    \item \textbf{Pre-cooling.} The box is filled with $\LNtwo$ and left to cool for 40 minutes before the sensors are inserted.
-    \item \textbf{Slow cooling of the sensors.} The capsule is lowered gradually into the cold nitrogen vapor for about 15 minutes, until the sensors are at about 85~K, and then fully immersed. This avoids thermal shocks.
-    \item \textbf{Measurement.} The $\LNtwo$ level is refilled, the cover is closed, and data are recorded for 40 minutes without touching the bath. Only the last 20 minutes (from minute 20 to 40) are used, when the temperature is stable. Later, the evaporation of the liquid starts to affect the bath.
-    \item \textbf{Warming.} The capsule is taken out and warmed with hot air up to about 255~K, to avoid condensation before the next run.
-\end{enumerate}
-Fig.~\ref{fig:temp} shows the cooling and a 40-minute measurement. The readings of all 14 channels are stored together with the logbook of the run, which gives the sensor connected to each channel.
+Each set is measured in four independent \emph{runs}, usually on the same day to limit ambient atmospheric-pressure variations and the corresponding $\LNtwo$ boiling-temperature drift~\cite{Lemmon2025NIST}. Runs showing bath instabilities or readout faults are rejected and repeated, and the two central references are rotated periodically from a pool of 12 probes to limit thermal wear. Following the thermal-cycling protocol of Ref.~\cite{Antonova2026Millikelvin}, the containers are pre-cooled with $\LNtwo$ for 40~minutes before the first immersion; in each run, the capsule is lowered slowly through cold nitrogen vapor for about 15~minutes down to $\sim 85~\mathrm{K}$ to avoid thermal shock, then fully immersed, topped up, and closed for a 40-minute acquisition. Only the last 20~minutes (minutes 20--40) are used in the analysis, after stabilization and before boil-off affects the bath. Between runs, the capsule is warmed to about $255~\mathrm{K}$ with hot air to prevent condensation. Fig.~\ref{fig:temp} shows the cool-down and a 40-minute measurement; all 14 channel readings are recorded together with the run logbook mapping each channel to its sensor ID.
 
 \begin{figure}[!htbp]
     \centering
@@ -72,7 +56,7 @@ with weights $w^{(r)}_{ij}=1/(\sigma^{(r)}_{\mathrm{intra},ij})^2$. The repeatab
 
 \paragraph{Bridge sensors and acceptance.} In the first round, the two crown sensors with the smallest $\sigma_{\mathrm{rep}}$ are chosen as \emph{bridge} sensors. Each of the other sensors is referred to the closest bridge along the crown, because the repeatability is better for nearby sensors (Section~\ref{sec:crown}). A sensor is accepted if $\sigma_{\mathrm{rep}}\le 3\mK$ (the cut was $5\mK$ in the first sets of the campaign). Rejected sensors are measured again in a later set, and 33 of the 36 sensors that were re-tested passed the cuts. The two bridge sensors go on to the next round (Fig.~\ref{fig:tree}).
 
-\paragraph{Linking the sets.} A single set has only 12 sensors, so many sets must be linked to have a common reference for all of them. We use a tree of rounds (Fig.~\ref{fig:tree}). In every round, the sets contain bridge sensors coming from the sets of the previous round, two from each. The sensor offsets are added along the path from sensor $i$ to the absolute reference of the last round, ABS. For a path with two bridges $A$ and $A'$ taken from two rounds,
+\paragraph{Linking the sets.} A single set has only 12 sensors, so many sets must be linked to have a common reference for all of them. Extending the two-round tree used for 48 sensors in Ref.~\cite{Antonova2026Millikelvin}, we link the Far Detector sets in a three-round tree (Fig.~\ref{fig:tree}). In every round, the sets contain bridge sensors coming from the sets of the previous round, two from each. The sensor offsets are added along the path from sensor $i$ to the absolute reference of the last round, ABS. For a path with two bridges $A$ and $A'$ taken from two rounds,
 \begin{equation}
     C_i = C_{iA} + C_{AA'} + C_{A'\mathrm{ABS}} = T_i - T_{\mathrm{ABS}},
     \label{eq:path}

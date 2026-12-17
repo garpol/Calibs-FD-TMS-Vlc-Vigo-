@@ -21,14 +21,7 @@ Two kinds of platinum RTDs are used: high-precision sensors (Lake Shore PT-103 a
 \subsection{Readout}
 \label{sec:RTD_readout}
 
-The RTDs are read with a multiplexed four-wire system that measures all sensors under the same electrical conditions~\cite{Molina2022ProtoDUNETMS,Antonova2026Millikelvin}. A precision source (REF102) gives a stable excitation current of $1~\mathrm{mA}$. Three ADG1407 multiplexers on a custom board (Fig.~\ref{fig:read}) route up to 24 sensors, one after the other, to the same input of a 24-bit voltage module (NI-9238) in a CompactRIO controller. The controller also drives the multiplexers and converts the measured resistance to temperature with the Callendar--Van Dusen relation~\cite{IEC60751}. One measurement of each channel is taken about every two seconds. Using the same current source and the same converter for all channels removes most of the differences between channels, and the sub-millikelvin resolution of this readout was shown in Ref.~\cite{Molina2022ProtoDUNETMS}. The white noise of a single channel is about $0.2\mK$, as we find in Section~\ref{sec:crown}.
-
-\begin{figure}[!htbp]
-    \centering
-    \includegraphics[width=0.82\columnwidth]{figures/readout.png}
-    \caption{Excitation current source and 24-channel four-wire multiplexing readout card.}
-    \label{fig:read}
-\end{figure}
+The RTDs are read with the multiplexed four-wire system described in Refs.~\cite{Molina2022ProtoDUNETMS,Antonova2026Millikelvin}. A single $1~\mathrm{mA}$ current source excites up to 24 sensors in series, and three multiplexers route each sensor sequentially to the same 24-bit ADC channel (NI-9238 in a CompactRIO controller), taking one reading per channel every $\sim 2~\mathrm{s}$ and converting resistance to temperature via the Callendar--Van Dusen relation~\cite{IEC60751}. Sharing the current source and ADC removes most channel-to-channel drifts; the residual channel offsets of this board were characterized in Ref.~\cite{Antonova2026Millikelvin}, and the single-channel white noise is about $0.2\mK$ (Section~\ref{sec:crown}).
 
 \subsection{Precision reference resistors and channel calibration}
 \label{sec:elec_calib}
